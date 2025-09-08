@@ -1,0 +1,9 @@
+{
+    "java.jdt.ls.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.12",
+    "java.configuration.runtimes": [
+      { "name": "JavaSE-11", "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-11.0.28.6-hotspot" },
+      { "name": "JavaSE-17", "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.12", "default": true }
+    ],
+    "java.import.gradle.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.12"
+  }
+  

@@ -1,0 +1,2076 @@
+2025-09-07 10:40:38,339 [main] INFO  (DfReplaceSchemaTask#begin():94) - +------------------------------------------+
+2025-09-07 10:40:38,365 [main] INFO  (DfReplaceSchemaTask#begin():95) - |                                          |
+2025-09-07 10:40:38,379 [main] INFO  (DfReplaceSchemaTask#begin():96) - |              ReplaceSchema               |
+2025-09-07 10:40:38,398 [main] INFO  (DfReplaceSchemaTask#begin():104) - |                                          |
+2025-09-07 10:40:38,400 [main] INFO  (DfReplaceSchemaTask#begin():105) - +------------------------------------------+
+2025-09-07 10:40:38,404 [main] INFO  (DfReplaceSchemaTask#waitBeforeReps():423) - ...Waiting for your GO SIGN from stdin before ReplaceSchema:
+2025-09-07 10:40:42,074 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 10:40:42,075 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 10:40:42,076 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 10:40:42,078 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 10:40:42,109 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 10:40:42,445 [main] INFO  (DfReplaceSchemaTask#setupLazyConnection():146) - ...Being a lazy connection: Failed to connect: url=jdbc:mysql://localhost:4...
+2025-09-07 10:40:42,463 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():253) - 
+2025-09-07 10:40:42,464 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():254) - * * * * * * * * * * *
+2025-09-07 10:40:42,483 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():255) - *                   *
+2025-09-07 10:40:42,485 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():256) - * Initialize Schema *
+2025-09-07 10:40:42,486 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():257) - *                   *
+2025-09-07 10:40:42,487 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():258) - * * * * * * * * * * *
+2025-09-07 10:40:42,487 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():260) - *Passed because it's a lazy connection
+2025-09-07 10:40:42,489 [main] INFO  (DfCreateSchemaProcess#createSchema():293) - 
+2025-09-07 10:40:42,489 [main] INFO  (DfCreateSchemaProcess#createSchema():294) - * * * * * * * * *
+2025-09-07 10:40:42,491 [main] INFO  (DfCreateSchemaProcess#createSchema():295) - *               *
+2025-09-07 10:40:42,491 [main] INFO  (DfCreateSchemaProcess#createSchema():296) - * Create Schema *
+2025-09-07 10:40:42,491 [main] INFO  (DfCreateSchemaProcess#createSchema():297) - *               *
+2025-09-07 10:40:42,493 [main] INFO  (DfCreateSchemaProcess#createSchema():298) - * * * * * * * * *
+2025-09-07 10:40:42,498 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-00-system.sql
+2025-09-07 10:40:42,506 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:changeUser(system)#
+-- #df:checkUser(mainSchema)#
+create database maihamadb
+2025-09-07 10:40:42,507 [main] INFO  (DfCreateSchemaProcess$1#dispatch():325) - ...Creating a connection to system
+2025-09-07 10:40:42,509 [main] INFO  (DfReplaceSchemaProperties#createAdditionalUserConnection():539) - ...Creating a connection for additional user: root
+2025-09-07 10:40:42,523 [main] ERROR (DfDBFluteTaskUtil#logException():150) - Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+Failed to execute DBFlute Task 'ReplaceSchema'.
+
+[Advice]
+Check the exception messages and the stack traces.
+* * * * * * * * * */
+java.lang.IllegalStateException: Failed to connect: url=jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED info={password=, user=root}
+	at org.dbflute.properties.DfAbstractDBFluteProperties.createConnection(DfAbstractDBFluteProperties.java:319)
+	at org.dbflute.properties.DfReplaceSchemaProperties.createAdditionalUserConnection(DfReplaceSchemaProperties.java:540)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess$1.dispatch(DfCreateSchemaProcess.java:326)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerExecute.dispatch(DfSqlFileRunnerExecute.java:89)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerExecute.execSQL(DfSqlFileRunnerExecute.java:58)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerBase.runTransaction(DfSqlFileRunnerBase.java:122)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileFireMan.processSqlFile(DfSqlFileFireMan.java:174)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileFireMan.fire(DfSqlFileFireMan.java:71)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess.createSchema(DfCreateSchemaProcess.java:302)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess.execute(DfCreateSchemaProcess.java:154)
+	at org.dbflute.task.DfReplaceSchemaTask.createSchema(DfReplaceSchemaTask.java:309)
+	at org.dbflute.task.DfReplaceSchemaTask.executeCoreProcess(DfReplaceSchemaTask.java:254)
+	at org.dbflute.task.DfReplaceSchemaTask.processReplaceSchema(DfReplaceSchemaTask.java:240)
+	at org.dbflute.task.DfReplaceSchemaTask.doExecute(DfReplaceSchemaTask.java:160)
+	at org.dbflute.task.bs.DfAbstractTexenTask$1.callActualExecute(DfAbstractTexenTask.java:129)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.doExecute(DfTaskBasicController.java:192)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.execute(DfTaskBasicController.java:78)
+	at org.dbflute.task.bs.DfAbstractTexenTask.execute(DfAbstractTexenTask.java:151)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:288)
+	at jdk.internal.reflect.GeneratedMethodAccessor3.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:105)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:357)
+	at org.apache.tools.ant.Target.performTasks(Target.java:385)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1329)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1298)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1181)
+	at org.apache.tools.ant.Main.runBuild(Main.java:698)
+	at org.apache.tools.ant.Main.startAnt(Main.java:199)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:257)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:104)
+Caused by: com.mysql.jdbc.exceptions.jdbc4.CommunicationsException: Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at com.mysql.jdbc.Util.handleNewInstance(Util.java:403)
+	at com.mysql.jdbc.SQLError.createCommunicationsException(SQLError.java:990)
+	at com.mysql.jdbc.MysqlIO.<init>(MysqlIO.java:335)
+	at com.mysql.jdbc.ConnectionImpl.coreConnect(ConnectionImpl.java:2187)
+	at com.mysql.jdbc.ConnectionImpl.connectOneTryOnly(ConnectionImpl.java:2220)
+	at com.mysql.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:2015)
+	at com.mysql.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:768)
+	at com.mysql.jdbc.JDBC4Connection.<init>(JDBC4Connection.java:47)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at com.mysql.jdbc.Util.handleNewInstance(Util.java:403)
+	at com.mysql.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:385)
+	at com.mysql.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:323)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:677)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:189)
+	at org.dbflute.properties.DfAbstractDBFluteProperties.createConnection(DfAbstractDBFluteProperties.java:314)
+	... 33 more
+Caused by: java.net.ConnectException: Connection refused: connect
+	at java.base/java.net.PlainSocketImpl.connect0(Native Method)
+	at java.base/java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:101)
+	at java.base/java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:412)
+	at java.base/java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:255)
+	at java.base/java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:237)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:392)
+	at java.base/java.net.Socket.connect(Socket.java:609)
+	at com.mysql.jdbc.StandardSocketFactory.connect(StandardSocketFactory.java:211)
+	at com.mysql.jdbc.MysqlIO.<init>(MysqlIO.java:299)
+	... 48 more
+2025-09-07 10:40:42,730 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m04s381ms *Abort
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {password=, user=root}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+
+
+_/_/_/_/_/_/_/_/_/_/ {ReplaceSchema}
+2025-09-07 10:46:39,168 [main] INFO  (DfReplaceSchemaTask#begin():94) - +------------------------------------------+
+2025-09-07 10:46:39,172 [main] INFO  (DfReplaceSchemaTask#begin():95) - |                                          |
+2025-09-07 10:46:39,173 [main] INFO  (DfReplaceSchemaTask#begin():96) - |              ReplaceSchema               |
+2025-09-07 10:46:39,183 [main] INFO  (DfReplaceSchemaTask#begin():104) - |                                          |
+2025-09-07 10:46:39,186 [main] INFO  (DfReplaceSchemaTask#begin():105) - +------------------------------------------+
+2025-09-07 10:46:39,189 [main] INFO  (DfReplaceSchemaTask#waitBeforeReps():423) - ...Waiting for your GO SIGN from stdin before ReplaceSchema:
+2025-09-07 10:46:41,769 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 10:46:41,770 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 10:46:41,771 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 10:46:41,772 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 10:46:41,811 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 10:46:42,968 [main] INFO  (DfReplaceSchemaTask#setupLazyConnection():146) - ...Being a lazy connection: Failed to connect: url=jdbc:mysql://localhost:4...
+2025-09-07 10:46:43,030 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():253) - 
+2025-09-07 10:46:43,033 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():254) - * * * * * * * * * * *
+2025-09-07 10:46:43,036 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():255) - *                   *
+2025-09-07 10:46:43,037 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():256) - * Initialize Schema *
+2025-09-07 10:46:43,038 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():257) - *                   *
+2025-09-07 10:46:43,039 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():258) - * * * * * * * * * * *
+2025-09-07 10:46:43,040 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():260) - *Passed because it's a lazy connection
+2025-09-07 10:46:43,042 [main] INFO  (DfCreateSchemaProcess#createSchema():293) - 
+2025-09-07 10:46:43,043 [main] INFO  (DfCreateSchemaProcess#createSchema():294) - * * * * * * * * *
+2025-09-07 10:46:43,043 [main] INFO  (DfCreateSchemaProcess#createSchema():295) - *               *
+2025-09-07 10:46:43,044 [main] INFO  (DfCreateSchemaProcess#createSchema():296) - * Create Schema *
+2025-09-07 10:46:43,045 [main] INFO  (DfCreateSchemaProcess#createSchema():297) - *               *
+2025-09-07 10:46:43,045 [main] INFO  (DfCreateSchemaProcess#createSchema():298) - * * * * * * * * *
+2025-09-07 10:46:43,051 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-00-system.sql
+2025-09-07 10:46:43,057 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:changeUser(system)#
+-- #df:checkUser(mainSchema)#
+create database maihamadb
+2025-09-07 10:46:43,059 [main] INFO  (DfCreateSchemaProcess$1#dispatch():325) - ...Creating a connection to system
+2025-09-07 10:46:43,061 [main] INFO  (DfReplaceSchemaProperties#createAdditionalUserConnection():539) - ...Creating a connection for additional user: root
+2025-09-07 10:46:43,196 [main] ERROR (DfDBFluteTaskUtil#logException():150) - Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+Failed to execute DBFlute Task 'ReplaceSchema'.
+
+[Advice]
+Check the exception messages and the stack traces.
+* * * * * * * * * */
+java.lang.IllegalStateException: Failed to connect: url=jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED info={password=, user=root}
+	at org.dbflute.properties.DfAbstractDBFluteProperties.createConnection(DfAbstractDBFluteProperties.java:319)
+	at org.dbflute.properties.DfReplaceSchemaProperties.createAdditionalUserConnection(DfReplaceSchemaProperties.java:540)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess$1.dispatch(DfCreateSchemaProcess.java:326)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerExecute.dispatch(DfSqlFileRunnerExecute.java:89)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerExecute.execSQL(DfSqlFileRunnerExecute.java:58)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerBase.runTransaction(DfSqlFileRunnerBase.java:122)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileFireMan.processSqlFile(DfSqlFileFireMan.java:174)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileFireMan.fire(DfSqlFileFireMan.java:71)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess.createSchema(DfCreateSchemaProcess.java:302)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess.execute(DfCreateSchemaProcess.java:154)
+	at org.dbflute.task.DfReplaceSchemaTask.createSchema(DfReplaceSchemaTask.java:309)
+	at org.dbflute.task.DfReplaceSchemaTask.executeCoreProcess(DfReplaceSchemaTask.java:254)
+	at org.dbflute.task.DfReplaceSchemaTask.processReplaceSchema(DfReplaceSchemaTask.java:240)
+	at org.dbflute.task.DfReplaceSchemaTask.doExecute(DfReplaceSchemaTask.java:160)
+	at org.dbflute.task.bs.DfAbstractTexenTask$1.callActualExecute(DfAbstractTexenTask.java:129)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.doExecute(DfTaskBasicController.java:192)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.execute(DfTaskBasicController.java:78)
+	at org.dbflute.task.bs.DfAbstractTexenTask.execute(DfAbstractTexenTask.java:151)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:288)
+	at jdk.internal.reflect.GeneratedMethodAccessor3.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:105)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:357)
+	at org.apache.tools.ant.Target.performTasks(Target.java:385)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1329)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1298)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1181)
+	at org.apache.tools.ant.Main.runBuild(Main.java:698)
+	at org.apache.tools.ant.Main.startAnt(Main.java:199)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:257)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:104)
+Caused by: com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Unknown database 'maihamadb'
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at com.mysql.jdbc.Util.handleNewInstance(Util.java:403)
+	at com.mysql.jdbc.Util.getInstance(Util.java:386)
+	at com.mysql.jdbc.SQLError.createSQLException(SQLError.java:944)
+	at com.mysql.jdbc.MysqlIO.checkErrorPacket(MysqlIO.java:3933)
+	at com.mysql.jdbc.MysqlIO.checkErrorPacket(MysqlIO.java:3869)
+	at com.mysql.jdbc.MysqlIO.checkErrorPacket(MysqlIO.java:864)
+	at com.mysql.jdbc.MysqlIO.proceedHandshakeWithPluggableAuthentication(MysqlIO.java:1707)
+	at com.mysql.jdbc.MysqlIO.doHandshake(MysqlIO.java:1217)
+	at com.mysql.jdbc.ConnectionImpl.coreConnect(ConnectionImpl.java:2189)
+	at com.mysql.jdbc.ConnectionImpl.connectOneTryOnly(ConnectionImpl.java:2220)
+	at com.mysql.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:2015)
+	at com.mysql.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:768)
+	at com.mysql.jdbc.JDBC4Connection.<init>(JDBC4Connection.java:47)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at com.mysql.jdbc.Util.handleNewInstance(Util.java:403)
+	at com.mysql.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:385)
+	at com.mysql.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:323)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:677)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:189)
+	at org.dbflute.properties.DfAbstractDBFluteProperties.createConnection(DfAbstractDBFluteProperties.java:314)
+	... 33 more
+2025-09-07 10:46:43,278 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m04s135ms *Abort
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {password=, user=root}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+
+
+_/_/_/_/_/_/_/_/_/_/ {ReplaceSchema}
+2025-09-07 10:53:55,839 [main] INFO  (DfReplaceSchemaTask#begin():94) - +------------------------------------------+
+2025-09-07 10:53:55,843 [main] INFO  (DfReplaceSchemaTask#begin():95) - |                                          |
+2025-09-07 10:53:55,844 [main] INFO  (DfReplaceSchemaTask#begin():96) - |              ReplaceSchema               |
+2025-09-07 10:53:55,854 [main] INFO  (DfReplaceSchemaTask#begin():104) - |                                          |
+2025-09-07 10:53:55,856 [main] INFO  (DfReplaceSchemaTask#begin():105) - +------------------------------------------+
+2025-09-07 10:53:55,916 [main] INFO  (DfReplaceSchemaTask#waitBeforeReps():423) - ...Waiting for your GO SIGN from stdin before ReplaceSchema:
+2025-09-07 10:53:55,961 [main] ERROR (DfDBFluteTaskUtil#logException():150) - Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+Failed to execute DBFlute Task 'ReplaceSchema'.
+
+[Advice]
+Check the exception messages and the stack traces.
+* * * * * * * * * */
+org.dbflute.exception.DfPropFileReadFailureException: Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+Failed to parse the map file.
+
+[Advice]
+Make sure your map file format.
+For example:
+  (x):
+    map:{
+        ; map:{
+            ...
+    }
+  (o):
+    map:{
+        ; map:{
+            ...
+        }
+    }
+
+[DfProp Path]
+./dfprop/databaseInfoMap.dfprop
+* * * * * * * * * */
+	at org.dbflute.infra.dfprop.DfPropFile.throwDfPropMapStringParseFailureException(DfPropFile.java:177)
+	at org.dbflute.infra.dfprop.DfPropFile.actuallyReadMap(DfPropFile.java:126)
+	at org.dbflute.infra.dfprop.DfPropFile$1.readMap(DfPropFile.java:114)
+	at org.dbflute.infra.dfprop.DfPropFile.callReadingMapChecked(DfPropFile.java:437)
+	at org.dbflute.infra.dfprop.DfPropFile.doReadMap(DfPropFile.java:424)
+	at org.dbflute.infra.dfprop.DfPropFile.readMap(DfPropFile.java:112)
+	at org.dbflute.properties.propreader.DfOutsideMapPropReader.readMap(DfOutsideMapPropReader.java:43)
+	at org.dbflute.properties.assistant.base.DfPropertyValueHandler.getOutsideMapProp(DfPropertyValueHandler.java:262)
+	at org.dbflute.properties.DfAbstractDBFluteProperties.getOutsideMapProp(DfAbstractDBFluteProperties.java:162)
+	at org.dbflute.properties.DfDatabaseProperties$DatabaseInfo.initializeDatabaseInfoMap(DfDatabaseProperties.java:882)
+	at org.dbflute.properties.DfDatabaseProperties$DatabaseInfo.getDatabaseUrl(DfDatabaseProperties.java:775)
+	at org.dbflute.properties.DfDatabaseProperties.getDatabaseUrl(DfDatabaseProperties.java:98)
+	at org.dbflute.task.DfReplaceSchemaTask.waitBeforeReps(DfReplaceSchemaTask.java:425)
+	at org.dbflute.task.DfReplaceSchemaTask.begin(DfReplaceSchemaTask.java:108)
+	at org.dbflute.task.bs.DfAbstractTexenTask$1.callBegin(DfAbstractTexenTask.java:97)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.begin(DfTaskBasicController.java:134)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.execute(DfTaskBasicController.java:68)
+	at org.dbflute.task.bs.DfAbstractTexenTask.execute(DfAbstractTexenTask.java:151)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:288)
+	at jdk.internal.reflect.GeneratedMethodAccessor3.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:105)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:357)
+	at org.apache.tools.ant.Target.performTasks(Target.java:385)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1329)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1298)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1181)
+	at org.apache.tools.ant.Main.runBuild(Main.java:698)
+	at org.apache.tools.ant.Main.startAnt(Main.java:199)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:257)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:104)
+Caused by: org.dbflute.helper.dfmap.exception.DfMapParseFailureException: Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+The last remainderString as map should be empty string but ...
+
+[Generated Map]
+{driver=com.mysql.jdbc.Driver, url=jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED, schema=null, user=maihamadb, password=maihamadb}
+
+[Remainder String]
+map:{
+    ; driver   = com.mysql.jdbc.Driver
+    ; url      = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    ; schema   =  
+    ; user     = maihamadb
+    ; password = maihamadb
+}
+    ; propertiesMap = map:{
+    }
+
+    ; variousMap = map:{
+
+
+
+
+
+    }
+}
+
+
+[Current Remainder Index]
+221 (max:295)
+
+    ; propertiesMap = map:{
+ ...
+
+[Defined Control Mark]
+map: list: { } ; =
+* * * * * * * * * */
+	at org.dbflute.helper.dfmap.DfMapStyle.throwDfMapStringUnneededStringFoundException(DfMapStyle.java:1335)
+	at org.dbflute.helper.dfmap.DfMapStyle.assertLastRemainderAsMap(DfMapStyle.java:1324)
+	at org.dbflute.helper.dfmap.DfMapStyle.fromMapString(DfMapStyle.java:432)
+	at org.dbflute.helper.dfmap.DfMapFile.readMap(DfMapFile.java:117)
+	at org.dbflute.infra.dfprop.DfPropFile.actuallyReadMap(DfPropFile.java:121)
+	... 32 more
+2025-09-07 10:53:56,036 [main] WARN  (DfTaskBasicController#execute():120) - *Failed to show final message!
+org.dbflute.exception.DfPropFileReadFailureException: Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+Failed to parse the map file.
+
+[Advice]
+Make sure your map file format.
+For example:
+  (x):
+    map:{
+        ; map:{
+            ...
+    }
+  (o):
+    map:{
+        ; map:{
+            ...
+        }
+    }
+
+[DfProp Path]
+./dfprop/databaseInfoMap.dfprop
+* * * * * * * * * */
+	at org.dbflute.infra.dfprop.DfPropFile.throwDfPropMapStringParseFailureException(DfPropFile.java:177)
+	at org.dbflute.infra.dfprop.DfPropFile.actuallyReadMap(DfPropFile.java:126)
+	at org.dbflute.infra.dfprop.DfPropFile$1.readMap(DfPropFile.java:114)
+	at org.dbflute.infra.dfprop.DfPropFile.callReadingMapChecked(DfPropFile.java:437)
+	at org.dbflute.infra.dfprop.DfPropFile.doReadMap(DfPropFile.java:424)
+	at org.dbflute.infra.dfprop.DfPropFile.readMap(DfPropFile.java:112)
+	at org.dbflute.properties.propreader.DfOutsideMapPropReader.readMap(DfOutsideMapPropReader.java:43)
+	at org.dbflute.properties.assistant.base.DfPropertyValueHandler.getOutsideMapProp(DfPropertyValueHandler.java:262)
+	at org.dbflute.properties.DfAbstractDBFluteProperties.getOutsideMapProp(DfAbstractDBFluteProperties.java:162)
+	at org.dbflute.properties.DfDatabaseProperties$DatabaseInfo.initializeDatabaseInfoMap(DfDatabaseProperties.java:882)
+	at org.dbflute.properties.DfDatabaseProperties$DatabaseInfo.getDatabaseVariousMap(DfDatabaseProperties.java:872)
+	at org.dbflute.properties.DfDatabaseProperties.getVariousObject(DfDatabaseProperties.java:744)
+	at org.dbflute.properties.DfDatabaseProperties.assertOldStyleAdditionalSchema(DfDatabaseProperties.java:416)
+	at org.dbflute.properties.DfDatabaseProperties.getAdditionalSchemaMap(DfDatabaseProperties.java:428)
+	at org.dbflute.properties.DfDatabaseProperties.getAdditionalSchemaList(DfDatabaseProperties.java:578)
+	at org.dbflute.task.bs.assistant.DfTaskControlLogic.buildAdditionalSchemaDisp(DfTaskControlLogic.java:218)
+	at org.dbflute.task.bs.assistant.DfTaskControlLogic.showFinalMessage(DfTaskControlLogic.java:201)
+	at org.dbflute.task.bs.DfAbstractTexenTask.showFinalMessage(DfAbstractTexenTask.java:207)
+	at org.dbflute.task.bs.DfAbstractTexenTask$1.callShowFinalMessage(DfAbstractTexenTask.java:133)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.showFinalMessage(DfTaskBasicController.java:199)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.execute(DfTaskBasicController.java:118)
+	at org.dbflute.task.bs.DfAbstractTexenTask.execute(DfAbstractTexenTask.java:151)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:288)
+	at jdk.internal.reflect.GeneratedMethodAccessor3.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:105)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:357)
+	at org.apache.tools.ant.Target.performTasks(Target.java:385)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1329)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1298)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1181)
+	at org.apache.tools.ant.Main.runBuild(Main.java:698)
+	at org.apache.tools.ant.Main.startAnt(Main.java:199)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:257)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:104)
+Caused by: org.dbflute.helper.dfmap.exception.DfMapParseFailureException: Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+The last remainderString as map should be empty string but ...
+
+[Generated Map]
+{driver=com.mysql.jdbc.Driver, url=jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED, schema=null, user=maihamadb, password=maihamadb}
+
+[Remainder String]
+map:{
+    ; driver   = com.mysql.jdbc.Driver
+    ; url      = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    ; schema   =  
+    ; user     = maihamadb
+    ; password = maihamadb
+}
+    ; propertiesMap = map:{
+    }
+
+    ; variousMap = map:{
+
+
+
+
+
+    }
+}
+
+
+[Current Remainder Index]
+221 (max:295)
+
+    ; propertiesMap = map:{
+ ...
+
+[Defined Control Mark]
+map: list: { } ; =
+* * * * * * * * * */
+	at org.dbflute.helper.dfmap.DfMapStyle.throwDfMapStringUnneededStringFoundException(DfMapStyle.java:1335)
+	at org.dbflute.helper.dfmap.DfMapStyle.assertLastRemainderAsMap(DfMapStyle.java:1324)
+	at org.dbflute.helper.dfmap.DfMapStyle.fromMapString(DfMapStyle.java:432)
+	at org.dbflute.helper.dfmap.DfMapFile.readMap(DfMapFile.java:117)
+	at org.dbflute.infra.dfprop.DfPropFile.actuallyReadMap(DfPropFile.java:121)
+	... 36 more
+2025-09-07 10:56:36,339 [main] INFO  (DfReplaceSchemaTask#begin():94) - +------------------------------------------+
+2025-09-07 10:56:36,344 [main] INFO  (DfReplaceSchemaTask#begin():95) - |                                          |
+2025-09-07 10:56:36,344 [main] INFO  (DfReplaceSchemaTask#begin():96) - |              ReplaceSchema               |
+2025-09-07 10:56:36,351 [main] INFO  (DfReplaceSchemaTask#begin():104) - |                                          |
+2025-09-07 10:56:36,353 [main] INFO  (DfReplaceSchemaTask#begin():105) - +------------------------------------------+
+2025-09-07 10:56:36,356 [main] INFO  (DfReplaceSchemaTask#waitBeforeReps():423) - ...Waiting for your GO SIGN from stdin before ReplaceSchema:
+2025-09-07 10:56:38,813 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 10:56:38,814 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 10:56:38,814 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 10:56:38,814 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 10:56:38,830 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 10:56:39,955 [main] INFO  (DfReplaceSchemaTask#setupLazyConnection():146) - ...Being a lazy connection: Failed to connect: url=jdbc:mysql://localhost:4...
+2025-09-07 10:56:39,973 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():253) - 
+2025-09-07 10:56:39,974 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():254) - * * * * * * * * * * *
+2025-09-07 10:56:39,975 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():255) - *                   *
+2025-09-07 10:56:40,024 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():256) - * Initialize Schema *
+2025-09-07 10:56:40,025 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():257) - *                   *
+2025-09-07 10:56:40,026 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():258) - * * * * * * * * * * *
+2025-09-07 10:56:40,026 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():260) - *Passed because it's a lazy connection
+2025-09-07 10:56:40,028 [main] INFO  (DfCreateSchemaProcess#createSchema():293) - 
+2025-09-07 10:56:40,028 [main] INFO  (DfCreateSchemaProcess#createSchema():294) - * * * * * * * * *
+2025-09-07 10:56:40,030 [main] INFO  (DfCreateSchemaProcess#createSchema():295) - *               *
+2025-09-07 10:56:40,030 [main] INFO  (DfCreateSchemaProcess#createSchema():296) - * Create Schema *
+2025-09-07 10:56:40,030 [main] INFO  (DfCreateSchemaProcess#createSchema():297) - *               *
+2025-09-07 10:56:40,031 [main] INFO  (DfCreateSchemaProcess#createSchema():298) - * * * * * * * * *
+2025-09-07 10:56:40,038 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-00-system.sql
+2025-09-07 10:56:40,045 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:changeUser(system)#
+-- #df:checkUser(mainSchema)#
+create database maihamadb
+2025-09-07 10:56:40,047 [main] INFO  (DfCreateSchemaProcess$1#dispatch():325) - ...Creating a connection to system
+2025-09-07 10:56:40,049 [main] INFO  (DfReplaceSchemaProperties#createAdditionalUserConnection():539) - ...Creating a connection for additional user: root
+2025-09-07 10:56:40,190 [main] ERROR (DfDBFluteTaskUtil#logException():150) - Look! Read the message below.
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+Failed to execute DBFlute Task 'ReplaceSchema'.
+
+[Advice]
+Check the exception messages and the stack traces.
+* * * * * * * * * */
+java.lang.IllegalStateException: Failed to connect: url=jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED info={password=, user=root}
+	at org.dbflute.properties.DfAbstractDBFluteProperties.createConnection(DfAbstractDBFluteProperties.java:319)
+	at org.dbflute.properties.DfReplaceSchemaProperties.createAdditionalUserConnection(DfReplaceSchemaProperties.java:540)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess$1.dispatch(DfCreateSchemaProcess.java:326)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerExecute.dispatch(DfSqlFileRunnerExecute.java:89)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerExecute.execSQL(DfSqlFileRunnerExecute.java:58)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileRunnerBase.runTransaction(DfSqlFileRunnerBase.java:122)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileFireMan.processSqlFile(DfSqlFileFireMan.java:174)
+	at org.dbflute.helper.jdbc.sqlfile.DfSqlFileFireMan.fire(DfSqlFileFireMan.java:71)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess.createSchema(DfCreateSchemaProcess.java:302)
+	at org.dbflute.logic.replaceschema.process.DfCreateSchemaProcess.execute(DfCreateSchemaProcess.java:154)
+	at org.dbflute.task.DfReplaceSchemaTask.createSchema(DfReplaceSchemaTask.java:309)
+	at org.dbflute.task.DfReplaceSchemaTask.executeCoreProcess(DfReplaceSchemaTask.java:254)
+	at org.dbflute.task.DfReplaceSchemaTask.processReplaceSchema(DfReplaceSchemaTask.java:240)
+	at org.dbflute.task.DfReplaceSchemaTask.doExecute(DfReplaceSchemaTask.java:160)
+	at org.dbflute.task.bs.DfAbstractTexenTask$1.callActualExecute(DfAbstractTexenTask.java:129)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.doExecute(DfTaskBasicController.java:192)
+	at org.dbflute.task.bs.assistant.DfTaskBasicController.execute(DfTaskBasicController.java:78)
+	at org.dbflute.task.bs.DfAbstractTexenTask.execute(DfAbstractTexenTask.java:151)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:288)
+	at jdk.internal.reflect.GeneratedMethodAccessor3.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:105)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:357)
+	at org.apache.tools.ant.Target.performTasks(Target.java:385)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1329)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1298)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1181)
+	at org.apache.tools.ant.Main.runBuild(Main.java:698)
+	at org.apache.tools.ant.Main.startAnt(Main.java:199)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:257)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:104)
+Caused by: com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Unknown database 'maihamadb'
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at com.mysql.jdbc.Util.handleNewInstance(Util.java:403)
+	at com.mysql.jdbc.Util.getInstance(Util.java:386)
+	at com.mysql.jdbc.SQLError.createSQLException(SQLError.java:944)
+	at com.mysql.jdbc.MysqlIO.checkErrorPacket(MysqlIO.java:3933)
+	at com.mysql.jdbc.MysqlIO.checkErrorPacket(MysqlIO.java:3869)
+	at com.mysql.jdbc.MysqlIO.checkErrorPacket(MysqlIO.java:864)
+	at com.mysql.jdbc.MysqlIO.proceedHandshakeWithPluggableAuthentication(MysqlIO.java:1707)
+	at com.mysql.jdbc.MysqlIO.doHandshake(MysqlIO.java:1217)
+	at com.mysql.jdbc.ConnectionImpl.coreConnect(ConnectionImpl.java:2189)
+	at com.mysql.jdbc.ConnectionImpl.connectOneTryOnly(ConnectionImpl.java:2220)
+	at com.mysql.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:2015)
+	at com.mysql.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:768)
+	at com.mysql.jdbc.JDBC4Connection.<init>(JDBC4Connection.java:47)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at com.mysql.jdbc.Util.handleNewInstance(Util.java:403)
+	at com.mysql.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:385)
+	at com.mysql.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:323)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:677)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:189)
+	at org.dbflute.properties.DfAbstractDBFluteProperties.createConnection(DfAbstractDBFluteProperties.java:314)
+	... 33 more
+2025-09-07 10:56:40,266 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m03s909ms *Abort
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {password=, user=root}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+
+
+_/_/_/_/_/_/_/_/_/_/ {ReplaceSchema}
+2025-09-07 11:16:03,577 [main] INFO  (DfReplaceSchemaTask#begin():94) - +------------------------------------------+
+2025-09-07 11:16:03,581 [main] INFO  (DfReplaceSchemaTask#begin():95) - |                                          |
+2025-09-07 11:16:03,583 [main] INFO  (DfReplaceSchemaTask#begin():96) - |              ReplaceSchema               |
+2025-09-07 11:16:03,670 [main] INFO  (DfReplaceSchemaTask#begin():104) - |                                          |
+2025-09-07 11:16:03,671 [main] INFO  (DfReplaceSchemaTask#begin():105) - +------------------------------------------+
+2025-09-07 11:16:03,674 [main] INFO  (DfReplaceSchemaTask#waitBeforeReps():423) - ...Waiting for your GO SIGN from stdin before ReplaceSchema:
+2025-09-07 11:16:06,053 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 11:16:06,058 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 11:16:06,059 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 11:16:06,060 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 11:16:06,077 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 11:16:07,416 [main] INFO  (DfReplaceSchemaTask#setupLazyConnection():146) - ...Being a lazy connection: Failed to connect: url=jdbc:mysql://localhost:4...
+2025-09-07 11:16:07,479 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():253) - 
+2025-09-07 11:16:07,480 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():254) - * * * * * * * * * * *
+2025-09-07 11:16:07,481 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():255) - *                   *
+2025-09-07 11:16:07,481 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():256) - * Initialize Schema *
+2025-09-07 11:16:07,481 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():257) - *                   *
+2025-09-07 11:16:07,482 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():258) - * * * * * * * * * * *
+2025-09-07 11:16:07,482 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():260) - *Passed because it's a lazy connection
+2025-09-07 11:16:07,484 [main] INFO  (DfCreateSchemaProcess#createSchema():293) - 
+2025-09-07 11:16:07,485 [main] INFO  (DfCreateSchemaProcess#createSchema():294) - * * * * * * * * *
+2025-09-07 11:16:07,487 [main] INFO  (DfCreateSchemaProcess#createSchema():295) - *               *
+2025-09-07 11:16:07,489 [main] INFO  (DfCreateSchemaProcess#createSchema():296) - * Create Schema *
+2025-09-07 11:16:07,489 [main] INFO  (DfCreateSchemaProcess#createSchema():297) - *               *
+2025-09-07 11:16:07,490 [main] INFO  (DfCreateSchemaProcess#createSchema():298) - * * * * * * * * *
+2025-09-07 11:16:07,499 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-00-system.sql
+2025-09-07 11:16:07,504 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:changeUser(system)#
+-- #df:checkUser(mainSchema)#
+create database maihamadb
+2025-09-07 11:16:07,507 [main] INFO  (DfCreateSchemaProcess$1#dispatch():325) - ...Creating a connection to system
+2025-09-07 11:16:07,509 [main] INFO  (DfReplaceSchemaProperties#createAdditionalUserConnection():539) - ...Creating a connection for additional user: root
+2025-09-07 11:16:07,750 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:reviveUser()#
+-- #df:checkUser(mainUser, grant)#
+create user maihamadb@localhost identified by 'maihamadb'
+2025-09-07 11:16:07,783 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:reviveUser()#
+-- #df:checkUser(mainUser, grant)#
+grant all privileges on maihamadb.* to maihamadb@localhost
+2025-09-07 11:16:07,808 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - flush privileges
+2025-09-07 11:16:07,818 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=4 failure=0
+2025-09-07 11:16:07,818 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-10-basic.sql
+2025-09-07 11:16:07,819 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#restoreCurrentUser():411) - ...Coming back to the main user from the user 'system'
+2025-09-07 11:16:07,829 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table `MEMBER`(
+    MEMBER_ID INTEGER AUTO_INCREMENT NOT NULL COMMENT '会員ID: 会員を識別するID。連番として基本的に自動採番される。
+（会員IDだけに限らず）採番方法はDBMSによって変わる。',
+    MEMBER_NAME VARCHAR(160) NOT NULL COMMENT '会員名称: 会員のフルネームの名称。',
+    MEMBER_ACCOUNT VARCHAR(50) NOT NULL COMMENT '会員アカウント: 会員がログイン時に利用するアカウントNO。',
+    MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT '会員ステータスコード',
+    FORMALIZED_DATETIME DATETIME COMMENT '正式会員日時: 会員が正式に確定した日時。一度確定したら更新されない。
+仮会員のときはnull。',
+    BIRTHDATE DATE COMMENT '生年月日: 必須項目ではないので、このデータがない会員もいる。',
+    REGISTER_DATETIME DATETIME NOT NULL COMMENT '登録日時: レコードが登録された日時。共通カラムの一つ。',
+    REGISTER_USER VARCHAR(200) NOT NULL COMMENT '登録ユーザ: レコードを登録したユーザ。共通カラムの一つ。',
+    UPDATE_DATETIME DATETIME NOT NULL COMMENT '更新日時: レコードが（最後に）更新された日時。共通カラムの一つ。',
+    UPDATE_USER VARCHAR(200) NOT NULL COMMENT '更新ユーザ: レコードを更新したユーザ。',
+    VERSION_NO BIGINT NOT NULL COMMENT 'バージョンNO: レコードのバージョンを示すNO。
+更新回数と等しく、主に排他制御のために利用される。',
+    PRIMARY KEY (MEMBER_ID),
+    UNIQUE (MEMBER_ACCOUNT)
+) COMMENT='会員: 会員登録時にデータが登録される。
+基本的に物理削除はなく、退会したらステータスが退会会員になる。'
+2025-09-07 11:16:07,846 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#lazyConnectIfNeeds():496) - ...Connecting by main user lazily
+2025-09-07 11:16:07,846 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 11:16:07,847 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 11:16:07,847 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 11:16:07,847 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 11:16:07,848 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 11:16:07,941 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():233) -   product = MySQL 8.0.43
+2025-09-07 11:16:07,942 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():234) -   driver  = MySQL Connector Java mysql-connector-java-5.1.49 ( Revision: ad86f36e100e104cd926c6b81c8cab9565750116 ) for JDBC 4.0
+2025-09-07 11:16:08,064 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_ADDRESS(
+    MEMBER_ADDRESS_ID INTEGER AUTO_INCREMENT NOT NULL COMMENT '会員住所ID: 会員住所を識別するID。
+履歴分も含むテーブルなので、これ自体はFKではない。',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。
+履歴分を含むため、これだけではユニークにはならない。',
+    VALID_BEGIN_DATE DATE NOT NULL COMMENT '有効開始日: 一つの有効期間の開始を示す日付。
+前の有効終了日の次の日の値が格納される。',
+    VALID_END_DATE DATE NOT NULL COMMENT '有効終了日: 有効期間の終了日。
+次の有効開始日の一日前の値が格納される。
+ただし、次の有効期間がない場合は 9999/12/31 となる。',
+    ADDRESS VARCHAR(200) NOT NULL COMMENT '住所: まるごと住所',
+    REGION_ID INTEGER NOT NULL COMMENT '地域ID: 地域を参照するID。
+ここでは特に住所の内容と連動しているわけではない。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ADDRESS_ID),
+    UNIQUE (MEMBER_ID, VALID_BEGIN_DATE)
+) COMMENT='会員住所情報: 会員の住所に関する情報。
+同時に有効期間ごとに履歴管理されている。'
+2025-09-07 11:16:08,175 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_LOGIN(
+    MEMBER_LOGIN_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '会員ログインID',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID',
+    LOGIN_DATETIME DATETIME NOT NULL COMMENT 'ログイン日時: ログインした瞬間の日時。',
+    MOBILE_LOGIN_FLG INTEGER NOT NULL COMMENT 'モバイルログインフラグ: モバイル機器からのログインか否か。',
+    LOGIN_MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT 'ログイン会員ステータスコード: ログイン時の会員ステータス',
+    PRIMARY KEY (MEMBER_LOGIN_ID),
+    UNIQUE (MEMBER_ID, LOGIN_DATETIME)
+) COMMENT='会員ログイン情報: ログインするたびに登録されるログイン履歴。'
+2025-09-07 11:16:08,228 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_SECURITY(
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: そのまま one-to-one を構成するためのFKとなる。',
+    LOGIN_PASSWORD VARCHAR(50) NOT NULL COMMENT 'ログインパスワード: ログイン時に利用するパスワード。
+本当は良くないが、Exampleなのでひとまず暗号化していない。',
+    REMINDER_QUESTION VARCHAR(50) NOT NULL COMMENT 'リマインダ質問: パスワードを忘れた際のリマインダ機能における質問の内容。',
+    REMINDER_ANSWER VARCHAR(50) NOT NULL COMMENT 'リマインダ回答: パスワードを忘れた際のリマインダ機能における質問の答え。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員セキュリティ情報: 会員とは one-to-one で、会員一人につき必ず一つのセキュリティ情報がある'
+2025-09-07 11:16:08,308 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_SERVICE(
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。ユニークなので、会員とは one-to-one の関係に。',
+    AKIRAKANI_OKASHII_KARAMU_MEI INTEGER NOT NULL COMMENT 'サービスポイント数: 会員が現在利用できるサービスポイントの数。
+基本的に、購入時には増えてポイントを使ったら減る。',
+    SERVICE_RANK_CODE CHAR(3) NOT NULL COMMENT 'サービスランクコード: サービスランクを参照するコード。
+どんなランクがあるのかドキドキですね。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員サービス: 会員のサービス情報（ポイントサービスなど）。'
+2025-09-07 11:16:08,404 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_WITHDRAWAL(
+    MEMBER_ID INTEGER NOT NULL,
+    WITHDRAWAL_REASON_CODE CHAR(3) COMMENT '退会理由コード: 退会した定型理由を参照するコード。
+何も言わずに退会する会員もいるので必須項目ではない。',
+    WITHDRAWAL_REASON_INPUT_TEXT TEXT COMMENT '退会理由入力テキスト: 会員がフリーテキストで入力できる退会理由。
+もう言いたいこと言ってもらう感じ。',
+    WITHDRAWAL_DATETIME DATETIME NOT NULL COMMENT '退会日時: 退会した瞬間の日時。
+正式会員日時と違い、こっちはone-to-oneの別テーブルで。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員退会情報: 退会会員の退会に関する詳細な情報。
+退会会員のみデータが存在する。'
+2025-09-07 11:16:08,486 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PURCHASE(
+    PURCHASE_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '購入ID: 連番',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。
+購入を識別する自然キー（複合ユニーク制約）の筆頭要素。',
+    PRODUCT_ID INTEGER NOT NULL COMMENT '商品ID: 商品を参照するID。',
+    PURCHASE_DATETIME DATETIME NOT NULL COMMENT '購入日時: 購入した瞬間の日時。',
+    PURCHASE_COUNT INTEGER NOT NULL COMMENT '購入数量: 購入した商品の（一回の購入における）数量。',
+    PURCHASE_PRICE INTEGER NOT NULL COMMENT '購入価格: 購入によって実際に会員が支払った（支払う予定の）価格。
+基本は商品の定価に購入数量を掛けたものになるが、
+ポイント利用や割引があったりと必ずしもそうはならない。',
+    PAYMENT_COMPLETE_FLG INTEGER NOT NULL COMMENT '支払完了フラグ: この購入に関しての支払いが完了しているか否か。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (PURCHASE_ID),
+    UNIQUE (MEMBER_ID, PRODUCT_ID, PURCHASE_DATETIME),
+    KEY (MEMBER_ID),
+    KEY (PRODUCT_ID)
+) COMMENT='購入: 一つの商品に対する一回の購入を表現する。
+一回の購入で一つの商品を複数個買うこともある。'
+2025-09-07 11:16:08,693 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PURCHASE_PAYMENT(
+    PURCHASE_PAYMENT_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '購入支払ID: 連番',
+    PURCHASE_ID BIGINT NOT NULL COMMENT '購入ID: 支払い対象の購入へのID',
+    PAYMENT_AMOUNT DECIMAL(10,2) NOT NULL COMMENT '支払金額: 支払った金額。さて、小数点なのはなぜでしょう？',
+    PAYMENT_DATETIME DATETIME NOT NULL COMMENT '支払日時: 支払ったときの日時',
+    PAYMENT_METHOD_CODE CHAR(3) NOT NULL COMMENT '支払方法コード: 手渡しや銀行振込など',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    PRIMARY KEY (PURCHASE_PAYMENT_ID)
+) COMMENT='購入支払: 購入に対する支払。
+分割払いもできるのでmanyとなり、会員からの孫テーブルのテストができてうれしい。'
+2025-09-07 11:16:08,750 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT(
+    PRODUCT_ID INTEGER AUTO_INCREMENT NOT NULL,
+    PRODUCT_NAME VARCHAR(50) NOT NULL COMMENT '商品名称',
+    PRODUCT_HANDLE_CODE VARCHAR(100) NOT NULL COMMENT '商品ハンドルコード: 商品を識別する業務上のコード。',
+    PRODUCT_CATEGORY_CODE CHAR(3) NOT NULL,
+    PRODUCT_STATUS_CODE CHAR(3) NOT NULL,
+    REGULAR_PRICE INTEGER COMMENT '定価',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (PRODUCT_ID),
+    UNIQUE (PRODUCT_HANDLE_CODE)
+) COMMENT='商品'
+2025-09-07 11:16:08,833 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT_CATEGORY(
+    PRODUCT_CATEGORY_CODE CHAR(3) NOT NULL COMMENT '商品カテゴリコード',
+    PRODUCT_CATEGORY_NAME VARCHAR(50) NOT NULL COMMENT '商品カテゴリ名称',
+    PARENT_CATEGORY_CODE CHAR(3) COMMENT '親カテゴリコード: 最上位の場合はデータなし。',
+    PRIMARY KEY (PRODUCT_CATEGORY_CODE)
+) COMMENT='商品カテゴリ: 商品のカテゴリを表現するマスタ。
+自己参照の階層になっている。'
+2025-09-07 11:16:08,886 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT_STATUS(
+    PRODUCT_STATUS_CODE CHAR(3) NOT NULL COMMENT '商品ステータスコード',
+    PRODUCT_STATUS_NAME VARCHAR(50) NOT NULL COMMENT '商品ステータス名称',
+    PRIMARY KEY (PRODUCT_STATUS_CODE)
+) COMMENT='商品ステータス'
+2025-09-07 11:16:09,020 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table REGION(
+    REGION_ID INTEGER NOT NULL COMMENT '地域ID',
+    REGION_NAME VARCHAR(50) NOT NULL COMMENT '地域名称',
+    PRIMARY KEY (REGION_ID)
+) COMMENT='地域: 主に会員の住所に対応する地域。
+かなりざっくりした感じではある。'
+2025-09-07 11:16:09,182 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table SERVICE_RANK(
+    SERVICE_RANK_CODE CHAR(3) NOT NULL COMMENT 'サービスランクコード: サービスランクを識別するコード。',
+    SERVICE_RANK_NAME VARCHAR(50) NOT NULL COMMENT 'サービスランク名称: サービスランクの名称。
+（ゴールドとかプラチナとか基本的には威厳のある名前）',
+    SERVICE_POINT_INCIDENCE NUMERIC(5, 3) NOT NULL COMMENT 'サービスポイント発生率: 購入ごとのサービスポイントの発生率。
+購入価格にこの値をかけた数が発生ポイント。',
+    NEW_ACCEPTABLE_FLG INTEGER NOT NULL COMMENT '新規受け入れ可能フラグ: このランクへの新規受け入れができるかどうか。',
+    DESCRIPTION VARCHAR(200) NOT NULL,
+    DISPLAY_ORDER INTEGER NOT NULL,
+    PRIMARY KEY (SERVICE_RANK_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='サービスランク: 会員のサービスレベルを表現するランク。
+（ゴールドとかプラチナとか）'
+2025-09-07 11:16:09,304 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_STATUS(
+    MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT '会員ステータスコード: 会員ステータスを識別するコード。',
+    MEMBER_STATUS_NAME VARCHAR(50) NOT NULL COMMENT '会員ステータス名称',
+    DESCRIPTION VARCHAR(200) NOT NULL COMMENT '説明: 会員ステータスそれぞれの説明。
+気の利いた説明があるとディベロッパーがとても助かる。',
+    DISPLAY_ORDER INTEGER NOT NULL COMMENT '表示順: UI上のステータスの表示順を示すNO。
+並べるときは、このカラムに対して昇順のソート条件にする。',
+    PRIMARY KEY (MEMBER_STATUS_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='会員ステータス'
+2025-09-07 11:16:09,366 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table WITHDRAWAL_REASON(
+    WITHDRAWAL_REASON_CODE CHAR(3) NOT NULL COMMENT '退会理由コード',
+    WITHDRAWAL_REASON_TEXT TEXT NOT NULL COMMENT '退会理由テキスト: 退会理由の内容。テキスト形式なので目いっぱい書けるが、
+そうするとUI側できれいに見せるのが大変でしょうね。',
+    DISPLAY_ORDER INTEGER NOT NULL COMMENT '表示順',
+    PRIMARY KEY (WITHDRAWAL_REASON_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='退会理由: 会員に選ばせる定型的な退会理由のマスタ。'
+2025-09-07 11:16:09,471 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table `MEMBER` add constraint FK_MEMBER_MEMBER_STATUS 
+    foreign key (MEMBER_STATUS_CODE) references MEMBER_STATUS (MEMBER_STATUS_CODE)
+2025-09-07 11:16:09,663 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_ADDRESS add constraint FK_MEMBER_ADDRESS_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 11:16:09,807 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_ADDRESS add constraint FK_MEMBER_ADDRESS_REGION 
+    foreign key (REGION_ID) references REGION (REGION_ID)
+2025-09-07 11:16:09,938 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_LOGIN add constraint FK_MEMBER_LOGIN_MEMBER_STATUS 
+    foreign key (LOGIN_MEMBER_STATUS_CODE) references MEMBER_STATUS (MEMBER_STATUS_CODE)
+2025-09-07 11:16:10,099 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_LOGIN add constraint FK_MEMBER_LOGIN_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 11:16:10,227 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SERVICE add constraint FK_MEMBER_SERVICE_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 11:16:10,318 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SERVICE add constraint FK_MEMBER_SERVICE_SERVICE_RANK_CODE 
+    foreign key (SERVICE_RANK_CODE) references SERVICE_RANK (SERVICE_RANK_CODE)
+2025-09-07 11:16:10,457 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SECURITY add constraint FK_MEMBER_SECURITY_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 11:16:10,572 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_WITHDRAWAL add constraint FK_MEMBER_WITHDRAWAL_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 11:16:10,674 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_WITHDRAWAL add constraint FK_MEMBER_WITHDRAWAL_WITHDRAWAL_REASON 
+    foreign key (WITHDRAWAL_REASON_CODE) references WITHDRAWAL_REASON (WITHDRAWAL_REASON_CODE)
+2025-09-07 11:16:10,893 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE add constraint FK_PURCHASE_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 11:16:11,024 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE add constraint FK_PURCHASE_PRODUCT 
+    foreign key (PRODUCT_ID) references PRODUCT (PRODUCT_ID)
+2025-09-07 11:16:11,154 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE_PAYMENT add constraint FK_PURCHASE_PAYMENT_PURCHASE 
+    foreign key (PURCHASE_ID) references PURCHASE (PURCHASE_ID)
+2025-09-07 11:16:11,274 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT add constraint FK_PRODUCT_PRODUCT_CATEGORY 
+    foreign key (PRODUCT_CATEGORY_CODE) references PRODUCT_CATEGORY (PRODUCT_CATEGORY_CODE)
+2025-09-07 11:16:11,441 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT add constraint FK_PRODUCT_PRODUCT_STATUS 
+    foreign key (PRODUCT_STATUS_CODE) references PRODUCT_STATUS (PRODUCT_STATUS_CODE)
+2025-09-07 11:16:11,674 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT_CATEGORY add constraint FK_PRODUCT_CATEGORY_PARENT 
+    foreign key (PARENT_CATEGORY_CODE) references PRODUCT_CATEGORY (PRODUCT_CATEGORY_CODE)
+2025-09-07 11:16:12,066 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_MEMBER_NAME on `MEMBER`(MEMBER_NAME)
+2025-09-07 11:16:12,230 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_FORMALIZED_DATETIME on `MEMBER`(FORMALIZED_DATETIME)
+2025-09-07 11:16:12,340 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_LOGIN_DATETIME on MEMBER_LOGIN(LOGIN_DATETIME)
+2025-09-07 11:16:12,371 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_SERVICE_POINT_COUNT on MEMBER_SERVICE(AKIRAKANI_OKASHII_KARAMU_MEI)
+2025-09-07 11:16:12,461 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PRODUCT_DATETIME on PURCHASE(PRODUCT_ID, PURCHASE_DATETIME)
+2025-09-07 11:16:12,507 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_DATETIME_MEMBER on PURCHASE(PURCHASE_DATETIME, MEMBER_ID)
+2025-09-07 11:16:12,609 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PRICE on PURCHASE(PURCHASE_PRICE)
+2025-09-07 11:16:12,710 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PAYMENT_DATETIME on PURCHASE_PAYMENT(PAYMENT_DATETIME, PAYMENT_AMOUNT)
+2025-09-07 11:16:12,737 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PRODUCT_PRODUCT_NAME on PRODUCT(PRODUCT_NAME)
+2025-09-07 11:16:12,811 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=40 failure=0
+2025-09-07 11:16:12,811 [main] INFO  (DfSqlFileFireMan#fire():93) - Create Schema: success=44, failure=0 (in 2 files)
+2025-09-07 11:16:12,811 [main] INFO  (DfCreateSchemaProcess#destroyChangeUserConnection():594) - ...Closing connections to change-users: [system]
+2025-09-07 11:16:12,864 [main] INFO  (DfLoadDataProcess#execute():133) - 
+2025-09-07 11:16:12,864 [main] INFO  (DfLoadDataProcess#execute():134) - * * * * * * * * * * *
+2025-09-07 11:16:12,864 [main] INFO  (DfLoadDataProcess#execute():135) - *                   *
+2025-09-07 11:16:12,865 [main] INFO  (DfLoadDataProcess#execute():136) - * Load Data         *
+2025-09-07 11:16:12,865 [main] INFO  (DfLoadDataProcess#execute():137) - *                   *
+2025-09-07 11:16:12,865 [main] INFO  (DfLoadDataProcess#execute():138) - * * * * * * * * * * *
+2025-09-07 11:16:12,935 [main] INFO  (DfTakeFinallyProcess#takeFinally():244) - 
+2025-09-07 11:16:12,936 [main] INFO  (DfTakeFinallyProcess#takeFinally():245) - * * * * * * * **
+2025-09-07 11:16:12,936 [main] INFO  (DfTakeFinallyProcess#takeFinally():246) - *              *
+2025-09-07 11:16:12,937 [main] INFO  (DfTakeFinallyProcess#takeFinally():247) - * Take Finally *
+2025-09-07 11:16:12,938 [main] INFO  (DfTakeFinallyProcess#takeFinally():248) - *              *
+2025-09-07 11:16:12,939 [main] INFO  (DfTakeFinallyProcess#takeFinally():249) - * * * * * * * **
+2025-09-07 11:16:12,954 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: take-finally.sql
+2025-09-07 11:16:12,959 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=0 failure=0
+2025-09-07 11:16:12,962 [main] INFO  (DfSqlFileFireMan#fire():93) - Take Finally: success=0, failure=0 (in 1 files)
+2025-09-07 11:16:12,964 [main] INFO  (DfDataSourceHandler#destroy():120) - ...closeReally()
+2025-09-07 11:16:12,981 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m09s417ms
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql (MySQL 8.0.43)
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {password=, user=root}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+
+ Create Schema: success=44, failure=0 (in 2 files) - 00m05s338ms
+  (Create Schema) - 00m05s320ms
+  o replace-schema-00-system.sql
+  o replace-schema-10-basic.sql
+
+ Load Data: *empty loading - 00m00s065ms
+  - (no data file)
+
+ Take Finally: success=0, failure=0 (in 1 files) - 00m00s028ms
+  o take-finally.sql
+_/_/_/_/_/_/_/_/_/_/ {ReplaceSchema}
+2025-09-07 12:57:18,117 [main] INFO  (TorqueJDBCTransformTask#begin():104) - +------------------------------------------+
+2025-09-07 12:57:18,120 [main] INFO  (TorqueJDBCTransformTask#begin():105) - |                                          |
+2025-09-07 12:57:18,121 [main] INFO  (TorqueJDBCTransformTask#begin():106) - |                   JDBC                   |
+2025-09-07 12:57:18,122 [main] INFO  (TorqueJDBCTransformTask#begin():107) - |                                          |
+2025-09-07 12:57:18,122 [main] INFO  (TorqueJDBCTransformTask#begin():108) - +------------------------------------------+
+2025-09-07 12:57:18,205 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 12:57:18,206 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 12:57:18,208 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 12:57:18,212 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 12:57:18,307 [main] INFO  (DfSchemaXmlSerializer#serialize():305) - 
+2025-09-07 12:57:18,307 [main] INFO  (DfSchemaXmlSerializer#serialize():306) - ...Starting to process JDBC to SchemaXML
+2025-09-07 12:57:18,308 [main] INFO  (DfSchemaXmlSerializer#doLoadPreviousSchema():1559) - ...Loading previous schema (schema diff process)
+2025-09-07 12:57:18,321 [main] INFO  (DfSchemaXmlSerializer#doLoadPreviousSchema():1562) -  -> no previous (first time)
+2025-09-07 12:57:18,339 [main] INFO  (DfSchemaXmlSerializer#generateXML():379) - ...Getting DB connection
+2025-09-07 12:57:18,386 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 12:57:19,487 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():233) -   product = MySQL 8.0.43
+2025-09-07 12:57:19,488 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():234) -   driver  = MySQL Connector Java mysql-connector-java-5.1.49 ( Revision: ad86f36e100e104cd926c6b81c8cab9565750116 ) for JDBC 4.0
+2025-09-07 12:57:19,489 [main] INFO  (DfSchemaXmlSerializer#generateXML():382) - ...Getting DB meta data
+2025-09-07 12:57:19,494 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 12:57:19,494 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 12:57:19,495 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 12:57:19,536 [main] INFO  (DfDbCommentExtractorBase#doSelectUserTabComments():121) - select table_type as OBJECT_TYPE, table_name as TABLE_NAME, table_comment as COMMENTS from information_schema.tables where table_schema = 'maihamadb' order by table_name asc
+2025-09-07 12:57:19,545 [main] INFO  (DfDbCommentExtractorBase#doSelectUserColComments():168) - select table_name as TABLE_NAME, column_name as COLUMN_NAME, column_comment as COMMENTS from information_schema.columns where table_schema = 'maihamadb' order by table_name asc, column_name asc
+2025-09-07 12:57:19,570 [main] INFO  (DfDatetimePrecisionExtractorMySQL#extractDatetimePrecisionMap():59) - select TABLE_NAME, COLUMN_NAME, DATETIME_PRECISION from INFORMATION_SCHEMA.COLUMNS where TABLE_SCHEMA = 'maihamadb' and DATA_TYPE = 'datetime'
+2025-09-07 12:57:19,615 [main] INFO  (DfSchemaXmlSerializer#processTable():438) - 
+2025-09-07 12:57:19,705 [main] INFO  (DfSchemaXmlSerializer#processTable():439) - $ /= = = = = = = = = = = = = = = = = = = = = = = = = =
+2025-09-07 12:57:19,706 [main] INFO  (DfSchemaXmlSerializer#processTable():440) - $ [Table List]
+2025-09-07 12:57:19,706 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.member(TABLE) // 会員: 会員登録時にデータが登録される。...
+2025-09-07 12:57:19,865 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.member_address(TABLE) // 会員住所情報: 会員の住所に関する情報。...
+2025-09-07 12:57:19,910 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.member_login(TABLE) // 会員ログイン情報: ログインするたびに登録されるログイン履歴。
+2025-09-07 12:57:19,948 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.member_security(TABLE) // 会員セキュリティ情報: 会員とは one-to-one で、会員一人につき必ず一つのセキュリティ情報がある
+2025-09-07 12:57:19,993 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.member_service(TABLE) // 会員サービス: 会員のサービス情報（ポイントサービスなど）。
+2025-09-07 12:57:20,024 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.member_status(TABLE) // 会員ステータス
+2025-09-07 12:57:20,081 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.member_withdrawal(TABLE) // 会員退会情報: 退会会員の退会に関する詳細な情報。...
+2025-09-07 12:57:20,114 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.product(TABLE) // 商品
+2025-09-07 12:57:20,159 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.product_category(TABLE) // 商品カテゴリ: 商品のカテゴリを表現するマスタ。...
+2025-09-07 12:57:20,245 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.product_status(TABLE) // 商品ステータス
+2025-09-07 12:57:20,292 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.purchase(TABLE) // 購入: 一つの商品に対する一回の購入を表現する。...
+2025-09-07 12:57:20,347 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.purchase_payment(TABLE) // 購入支払: 購入に対する支払。...
+2025-09-07 12:57:20,393 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.region(TABLE) // 地域: 主に会員の住所に対応する地域。...
+2025-09-07 12:57:20,430 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.service_rank(TABLE) // サービスランク: 会員のサービスレベルを表現するランク。...
+2025-09-07 12:57:20,490 [main] INFO  (DfSchemaXmlSerializer#doProcessTable():520) - $ maihamadb.withdrawal_reason(TABLE) // 退会理由: 会員に選ばせる定型的な退会理由のマスタ。
+2025-09-07 12:57:20,580 [main] INFO  (DfSchemaXmlSerializer#processTable():452) - $ 
+2025-09-07 12:57:20,581 [main] INFO  (DfSchemaXmlSerializer#processTable():453) - $ [Table Count]
+2025-09-07 12:57:20,581 [main] INFO  (DfSchemaXmlSerializer#processTable():454) - $ 15
+2025-09-07 12:57:20,582 [main] INFO  (DfSchemaXmlSerializer#processTable():455) - $ = = = = = = = = = =/
+2025-09-07 12:57:20,582 [main] INFO  (DfSchemaXmlSerializer#processTable():456) - 
+2025-09-07 12:57:20,584 [main] INFO  (DfSchemaXmlSerializer#processSequence():823) - ...Getting sequences
+2025-09-07 12:57:20,590 [main] INFO  (DfSchemaXmlSerializer#serialize():320) - ...Serializing XML:
+2025-09-07 12:57:20,592 [main] INFO  (DfSchemaXmlSerializer#serialize():321) -   filePath = ./schema/project-schema-maihamadb.xml
+2025-09-07 12:57:20,593 [main] INFO  (DfSchemaXmlSerializer#serialize():322) -   encoding = UTF-8
+2025-09-07 12:57:20,655 [main] INFO  (DfSchemaXmlSerializer#doLoadNextSchema():1570) - ...Loading next schema (schema diff process)
+2025-09-07 12:57:20,684 [main] INFO  (DTDResolver#resolveEntity():195) - ...Resolving XML by database.dtd in same package
+2025-09-07 12:57:20,929 [main] INFO  (DfSchemaXmlSerializer#doLoadNextSchema():1575) -  -> different from previous (schema diff)
+2025-09-07 12:57:20,930 [main] INFO  (DfSchemaXmlSerializer#doLoadNextSchema():1577) - ...Serializing schema-diff:
+2025-09-07 12:57:20,931 [main] INFO  (DfSchemaXmlSerializer#doLoadNextSchema():1578) -   filePath = ./schema/project-history-maihamadb.diffmap
+2025-09-07 12:57:20,947 [main] INFO  (DfDataSourceHandler#destroy():120) - ...closeReally()
+2025-09-07 12:57:20,987 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m02s900ms
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql (MySQL 8.0.43)
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+_/_/_/_/_/_/_/_/_/_/ {JDBC}
+2025-09-07 12:58:23,615 [main] INFO  (TorqueDocumentationTask#begin():193) - +------------------------------------------+
+2025-09-07 12:58:23,619 [main] INFO  (TorqueDocumentationTask#begin():194) - |                                          |
+2025-09-07 12:58:23,620 [main] INFO  (TorqueDocumentationTask#begin():195) - |                   Doc                    |
+2025-09-07 12:58:23,620 [main] INFO  (TorqueDocumentationTask#begin():203) - |                                          |
+2025-09-07 12:58:23,621 [main] INFO  (TorqueDocumentationTask#begin():204) - +------------------------------------------+
+2025-09-07 12:58:23,687 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 12:58:23,689 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 12:58:23,690 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 12:58:23,693 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 12:58:23,723 [main] INFO  (TorqueDocumentationTask#processSchemaHtml():265) - 
+2025-09-07 12:58:23,725 [main] INFO  (TorqueDocumentationTask#processSchemaHtml():266) - * * * * * * * * * * *
+2025-09-07 12:58:23,725 [main] INFO  (TorqueDocumentationTask#processSchemaHtml():267) - *                   *
+2025-09-07 12:58:23,726 [main] INFO  (TorqueDocumentationTask#processSchemaHtml():268) - *    Schema HTML    *
+2025-09-07 12:58:23,726 [main] INFO  (TorqueDocumentationTask#processSchemaHtml():269) - *                   *
+2025-09-07 12:58:23,727 [main] INFO  (TorqueDocumentationTask#processSchemaHtml():270) - * * * * * * * * * * *
+2025-09-07 12:58:23,844 [main] INFO  (DTDResolver#resolveEntity():195) - ...Resolving XML by database.dtd in same package
+2025-09-07 12:58:24,042 [main] INFO  (DfAdditionalPrimaryKeyInitializer#initializeAdditionalPrimaryKey():62) - /=======================================
+2025-09-07 12:58:24,043 [main] INFO  (DfAdditionalPrimaryKeyInitializer#initializeAdditionalPrimaryKey():63) - ...Initializing additional primary keys.
+2025-09-07 12:58:24,045 [main] INFO  (DfAdditionalPrimaryKeyInitializer#initializeAdditionalPrimaryKey():88) - ==========/
+2025-09-07 12:58:24,046 [main] INFO  (DfAdditionalUniqueKeyInitializer#initializeAdditionalUniqueKey():62) - /=======================================
+2025-09-07 12:58:24,047 [main] INFO  (DfAdditionalUniqueKeyInitializer#initializeAdditionalUniqueKey():63) - ...Initializing additional unique keys.
+2025-09-07 12:58:24,051 [main] INFO  (DfAdditionalUniqueKeyInitializer#initializeAdditionalUniqueKey():83) - ==========/
+2025-09-07 12:58:24,056 [main] INFO  (DfAdditionalForeignKeyInitializer#initializeAdditionalForeignKey():68) - /=======================================
+2025-09-07 12:58:24,056 [main] INFO  (DfAdditionalForeignKeyInitializer#initializeAdditionalForeignKey():69) - ...Initializing additional foreign keys.
+2025-09-07 12:58:24,058 [main] INFO  (DfAdditionalForeignKeyInitializer#initializeAdditionalForeignKey():88) - ==========/
+2025-09-07 12:58:24,078 [main] INFO  (DfClsDeploymentInitializer#initializeClassificationDeployment():67) - ...Initializing ClassificationDeployment: project=maihamadb
+2025-09-07 12:58:24,202 [main] INFO  (DfAbstractTexenTask#fireVelocityProcess():253) - generator.parse("doc/ControlDocument.vm", ctx);
+2025-09-07 12:58:24,218 [main] INFO  (DfFlutistLog4JLogSystem#init():45) - ...Suppressing velocity.log, which is unneeded for also debug
+2025-09-07 12:58:24,398 [main] INFO  (Database#doEnableDocumentOutputDirectory():1241) - ...Setting up documentOutputDirectory: ./output/doc
+2025-09-07 12:58:24,406 [main] INFO  (DfDocumentSelector#doLoadSchemaHistory():242) - ...Loading schema history
+2025-09-07 12:58:24,472 [main] INFO  (DfDocumentSelector#doLoadSchemaHistory():246) -  -> found history: count=1
+2025-09-07 12:58:24,599 [main] INFO  (DfSchemaHtmlDataArrangeQuery#getArrangeQueryTableMap():50) -  
+2025-09-07 12:58:24,599 [main] INFO  (DfSchemaHtmlDataArrangeQuery#getArrangeQueryTableMap():51) - ...Setting up arrange queries for documents (ArrangeQueryDoc)
+2025-09-07 12:58:24,697 [main] INFO  (DfArrangeQueryDocSetupper#doExtractArrangeQuery():106) -  -> no arrange query
+2025-09-07 12:58:25,083 [main] INFO  (DfRefreshResourceProcess#show():295) - /===========================================================================
+2025-09-07 12:58:25,084 [main] INFO  (DfRefreshResourceProcess#show():295) - ...Refreshing [dbflute-hands-on] by http://localhost:8386/
+2025-09-07 12:58:25,149 [main] INFO  (DfRefreshResourceProcess#show():295) - ...Retrying refreshing by default secondary URL http://localhost:8387/
+2025-09-07 12:58:25,151 [main] INFO  (DfRefreshResourceProcess#show():295) - Failed to refresh the resources (continued): url=http://localhost:8386/, cause=ConnectException(Connection refused: connect)
+2025-09-07 12:58:25,152 [main] INFO  (DfRefreshResourceProcess#show():295) - ==========/
+2025-09-07 12:58:25,157 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m01s564ms
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+_/_/_/_/_/_/_/_/_/_/ {Doc}
+2025-09-07 12:59:28,645 [main] INFO  (TorqueDataModelTask#begin():110) - +------------------------------------------+
+2025-09-07 12:59:28,651 [main] INFO  (TorqueDataModelTask#begin():111) - |                                          |
+2025-09-07 12:59:28,654 [main] INFO  (TorqueDataModelTask#begin():112) - |                 Generate                 |
+2025-09-07 12:59:28,655 [main] INFO  (TorqueDataModelTask#begin():113) - |                                          |
+2025-09-07 12:59:28,657 [main] INFO  (TorqueDataModelTask#begin():114) - +------------------------------------------+
+2025-09-07 12:59:28,785 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 12:59:28,786 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 12:59:28,788 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 12:59:28,788 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 12:59:28,820 [main] INFO  (TorqueDataModelTask#setupControlTemplate():166) - 
+2025-09-07 12:59:28,821 [main] INFO  (TorqueDataModelTask#setupControlTemplate():167) - ...Using Java control: om/ControlGenerateJava.vm
+2025-09-07 12:59:28,982 [main] INFO  (DTDResolver#resolveEntity():195) - ...Resolving XML by database.dtd in same package
+2025-09-07 12:59:29,176 [main] INFO  (DfAbstractTexenTask#fireVelocityProcess():253) - generator.parse("om/ControlGenerateJava.vm", ctx);
+2025-09-07 12:59:29,188 [main] INFO  (DfFlutistLog4JLogSystem#init():45) - ...Suppressing velocity.log, which is unneeded for also debug
+2025-09-07 12:59:29,436 [main] INFO  (Database#doEnableGenerateOutputDirectory():1209) - ...Setting up generateOutputDirectory: ../src/main/java
+2025-09-07 12:59:29,440 [main] INFO  (DfAdditionalPrimaryKeyInitializer#initializeAdditionalPrimaryKey():62) - /=======================================
+2025-09-07 12:59:29,441 [main] INFO  (DfAdditionalPrimaryKeyInitializer#initializeAdditionalPrimaryKey():63) - ...Initializing additional primary keys.
+2025-09-07 12:59:29,442 [main] INFO  (DfAdditionalPrimaryKeyInitializer#initializeAdditionalPrimaryKey():88) - ==========/
+2025-09-07 12:59:29,460 [main] INFO  (DfAdditionalUniqueKeyInitializer#initializeAdditionalUniqueKey():62) - /=======================================
+2025-09-07 12:59:29,461 [main] INFO  (DfAdditionalUniqueKeyInitializer#initializeAdditionalUniqueKey():63) - ...Initializing additional unique keys.
+2025-09-07 12:59:29,464 [main] INFO  (DfAdditionalUniqueKeyInitializer#initializeAdditionalUniqueKey():83) - ==========/
+2025-09-07 12:59:29,466 [main] INFO  (DfAdditionalForeignKeyInitializer#initializeAdditionalForeignKey():68) - /=======================================
+2025-09-07 12:59:29,467 [main] INFO  (DfAdditionalForeignKeyInitializer#initializeAdditionalForeignKey():69) - ...Initializing additional foreign keys.
+2025-09-07 12:59:29,469 [main] INFO  (DfAdditionalForeignKeyInitializer#initializeAdditionalForeignKey():88) - ==========/
+2025-09-07 12:59:29,489 [main] INFO  (DfClsDeploymentInitializer#initializeClassificationDeployment():67) - ...Initializing ClassificationDeployment: project=maihamadb
+2025-09-07 12:59:29,495 [main] INFO  (DfIncludeQueryInitializer#initializeIncludeQuery():58) - /=============================
+2025-09-07 12:59:29,496 [main] INFO  (DfIncludeQueryInitializer#initializeIncludeQuery():59) - ...Initializing include query.
+2025-09-07 12:59:29,497 [main] INFO  (DfIncludeQueryInitializer#checkQueryMap():81) - String
+2025-09-07 12:59:29,498 [main] INFO  (DfIncludeQueryInitializer#checkQueryMap():81) - Number
+2025-09-07 12:59:29,498 [main] INFO  (DfIncludeQueryInitializer#checkQueryMap():81) - Date
+2025-09-07 12:59:29,499 [main] INFO  (DfIncludeQueryInitializer#checkQueryMap():86) -   NotEqual -> []
+2025-09-07 12:59:29,499 [main] INFO  (DfIncludeQueryInitializer#checkQueryMap():86) -   InScope -> []
+2025-09-07 12:59:29,500 [main] INFO  (DfIncludeQueryInitializer#checkQueryMap():86) -   NotInScope -> []
+2025-09-07 12:59:29,500 [main] INFO  (DfIncludeQueryInitializer#checkQueryMap():81) - OrderBy
+2025-09-07 12:59:29,501 [main] INFO  (DfIncludeQueryInitializer#initializeIncludeQuery():61) - ========/
+2025-09-07 12:59:29,550 [main] INFO  (Database#info():2872) - public void parseAllCommon() {
+2025-09-07 12:59:29,556 [main] INFO  (Database#info():2872) -     parse('DBCurrent');
+2025-09-07 12:59:29,594 [main] INFO  (Database#info():2872) -     parse('DBFluteConfig');
+2025-09-07 12:59:29,677 [main] INFO  (Database#info():2872) -     parse('DBFluteInitializer');
+2025-09-07 12:59:29,686 [main] INFO  (Database#info():2872) -     parse('DBMetaInstanceHandler');
+2025-09-07 12:59:29,841 [main] INFO  (Database#info():2872) -     parse('EntityDefinedCommonColumn');
+2025-09-07 12:59:29,846 [main] INFO  (Database#info():2872) -     parse('ImplementedBehaviorSelector');
+2025-09-07 12:59:29,964 [main] INFO  (Database#info():2872) -     parse('ImplementedCommonColumnAutoSetupper');
+2025-09-07 12:59:29,974 [main] INFO  (Database#info():2872) -     parse('ImplementedInvokerAssistant');
+2025-09-07 12:59:29,983 [main] INFO  (Database#info():2872) -     parse('ImplementedSqlClauseCreator');
+2025-09-07 12:59:29,994 [main] INFO  (Database#info():2872) - }
+2025-09-07 12:59:30,000 [main] INFO  (Database#info():2872) - public void parseContainerConfig() {
+2025-09-07 12:59:30,003 [main] INFO  (Database#info():2872) -     parse('../resources/dbflute.xml')
+2025-09-07 12:59:30,123 [main] INFO  (Database#info():2872) - }
+2025-09-07 12:59:30,138 [main] INFO  (DfOldClassHandler#info():1045) - public void deleteOldTableClass() {
+2025-09-07 12:59:30,179 [main] INFO  (DfOldClassHandler#info():1045) - }
+2025-09-07 12:59:30,180 [main] INFO  (Database#info():2872) - public void parseTableClass() {
+2025-09-07 12:59:30,182 [main] INFO  (Database#info():2872) -     parse('member');
+2025-09-07 12:59:30,726 [main] INFO  (Database#info():2872) -     parse('member_address');
+2025-09-07 12:59:31,155 [main] INFO  (Database#info():2872) -     parse('member_login');
+2025-09-07 12:59:31,678 [main] INFO  (Database#info():2872) -     parse('member_security');
+2025-09-07 12:59:32,762 [main] INFO  (Database#info():2872) -     parse('member_service');
+2025-09-07 12:59:35,740 [main] INFO  (Database#info():2872) -     parse('member_status');
+2025-09-07 12:59:36,809 [main] INFO  (Database#info():2872) -     parse('member_withdrawal');
+2025-09-07 12:59:38,448 [main] INFO  (Database#info():2872) -     parse('product');
+2025-09-07 12:59:40,304 [main] INFO  (Database#info():2872) -     parse('product_category');
+2025-09-07 12:59:42,085 [main] INFO  (Database#info():2872) -     parse('product_status');
+2025-09-07 12:59:43,090 [main] INFO  (Database#info():2872) -     parse('purchase');
+2025-09-07 12:59:44,974 [main] INFO  (Database#info():2872) -     parse('purchase_payment');
+2025-09-07 12:59:45,377 [main] INFO  (Database#info():2872) -     parse('region');
+2025-09-07 12:59:46,262 [main] INFO  (Database#info():2872) -     parse('service_rank');
+2025-09-07 12:59:47,377 [main] INFO  (Database#info():2872) -     parse('withdrawal_reason');
+2025-09-07 12:59:48,364 [main] INFO  (Database#info():2872) - }
+2025-09-07 12:59:48,365 [main] INFO  (Database#info():2872) -  
+2025-09-07 12:59:48,788 [main] INFO  (DfRefreshResourceProcess#show():295) - /===========================================================================
+2025-09-07 12:59:48,988 [main] INFO  (DfRefreshResourceProcess#show():295) - ...Refreshing [dbflute-hands-on] by http://localhost:8386/
+2025-09-07 12:59:49,259 [main] INFO  (DfRefreshResourceProcess#show():295) - ...Retrying refreshing by default secondary URL http://localhost:8387/
+2025-09-07 12:59:49,281 [main] INFO  (DfRefreshResourceProcess#show():295) - Failed to refresh the resources (continued): url=http://localhost:8386/, cause=ConnectException(Connection refused: connect)
+2025-09-07 12:59:49,489 [main] INFO  (DfRefreshResourceProcess#show():295) - ==========/
+2025-09-07 12:59:49,500 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m20s873ms
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+_/_/_/_/_/_/_/_/_/_/ {Generate}
+2025-09-07 14:51:15,294 [main] INFO  (DfReplaceSchemaTask#begin():94) - +------------------------------------------+
+2025-09-07 14:51:15,297 [main] INFO  (DfReplaceSchemaTask#begin():95) - |                                          |
+2025-09-07 14:51:15,297 [main] INFO  (DfReplaceSchemaTask#begin():96) - |              ReplaceSchema               |
+2025-09-07 14:51:15,304 [main] INFO  (DfReplaceSchemaTask#begin():104) - |                                          |
+2025-09-07 14:51:15,308 [main] INFO  (DfReplaceSchemaTask#begin():105) - +------------------------------------------+
+2025-09-07 14:51:15,310 [main] INFO  (DfReplaceSchemaTask#waitBeforeReps():423) - ...Waiting for your GO SIGN from stdin before ReplaceSchema:
+2025-09-07 14:51:17,862 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 14:51:17,862 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 14:51:17,863 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 14:51:17,863 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 14:51:17,879 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 14:51:18,937 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():233) -   product = MySQL 8.0.43
+2025-09-07 14:51:18,938 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():234) -   driver  = MySQL Connector Java mysql-connector-java-5.1.49 ( Revision: ad86f36e100e104cd926c6b81c8cab9565750116 ) for JDBC 4.0
+2025-09-07 14:51:18,975 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():253) - 
+2025-09-07 14:51:18,977 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():254) - * * * * * * * * * * *
+2025-09-07 14:51:18,978 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():255) - *                   *
+2025-09-07 14:51:18,978 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():256) - * Initialize Schema *
+2025-09-07 14:51:18,979 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():257) - *                   *
+2025-09-07 14:51:18,979 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():258) - * * * * * * * * * * *
+2025-09-07 14:51:18,998 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:51:18,998 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:51:18,999 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:51:19,243 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_address
+2025-09-07 14:51:19,332 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_login
+2025-09-07 14:51:19,366 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_security
+2025-09-07 14:51:19,518 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_service
+2025-09-07 14:51:19,574 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_withdrawal
+2025-09-07 14:51:19,664 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table purchase_payment
+2025-09-07 14:51:19,702 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member drop foreign key FK_MEMBER_MEMBER_STATUS
+2025-09-07 14:51:19,916 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_address drop foreign key FK_MEMBER_ADDRESS_MEMBER
+2025-09-07 14:51:19,961 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_address drop foreign key FK_MEMBER_ADDRESS_REGION
+2025-09-07 14:51:19,988 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_login drop foreign key FK_MEMBER_LOGIN_MEMBER_STATUS
+2025-09-07 14:51:20,046 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_login drop foreign key FK_MEMBER_LOGIN_MEMBER
+2025-09-07 14:51:20,074 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_security drop foreign key FK_MEMBER_SECURITY_MEMBER
+2025-09-07 14:51:20,111 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_service drop foreign key FK_MEMBER_SERVICE_MEMBER
+2025-09-07 14:51:20,162 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_service drop foreign key FK_MEMBER_SERVICE_SERVICE_RANK_CODE
+2025-09-07 14:51:20,222 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_withdrawal drop foreign key FK_MEMBER_WITHDRAWAL_MEMBER
+2025-09-07 14:51:20,281 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_withdrawal drop foreign key FK_MEMBER_WITHDRAWAL_WITHDRAWAL_REASON
+2025-09-07 14:51:20,366 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table product drop foreign key FK_PRODUCT_PRODUCT_CATEGORY
+2025-09-07 14:51:20,454 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table product drop foreign key FK_PRODUCT_PRODUCT_STATUS
+2025-09-07 14:51:20,500 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table product_category drop foreign key FK_PRODUCT_CATEGORY_PARENT
+2025-09-07 14:51:20,567 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table purchase drop foreign key FK_PURCHASE_MEMBER
+2025-09-07 14:51:20,637 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table purchase drop foreign key FK_PURCHASE_PRODUCT
+2025-09-07 14:51:20,704 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table purchase_payment drop foreign key FK_PURCHASE_PAYMENT_PURCHASE
+2025-09-07 14:51:20,802 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member
+2025-09-07 14:51:20,822 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_address
+2025-09-07 14:51:20,842 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_login
+2025-09-07 14:51:20,859 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_security
+2025-09-07 14:51:20,904 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_service
+2025-09-07 14:51:20,985 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_status
+2025-09-07 14:51:21,032 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_withdrawal
+2025-09-07 14:51:21,090 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table product
+2025-09-07 14:51:21,158 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table product_category
+2025-09-07 14:51:21,201 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table product_status
+2025-09-07 14:51:21,219 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table purchase
+2025-09-07 14:51:21,241 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table purchase_payment
+2025-09-07 14:51:21,261 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table region
+2025-09-07 14:51:21,305 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table service_rank
+2025-09-07 14:51:21,352 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table withdrawal_reason
+2025-09-07 14:51:21,475 [main] INFO  (DfCreateSchemaProcess#createSchema():293) - 
+2025-09-07 14:51:21,476 [main] INFO  (DfCreateSchemaProcess#createSchema():294) - * * * * * * * * *
+2025-09-07 14:51:21,476 [main] INFO  (DfCreateSchemaProcess#createSchema():295) - *               *
+2025-09-07 14:51:21,477 [main] INFO  (DfCreateSchemaProcess#createSchema():296) - * Create Schema *
+2025-09-07 14:51:21,482 [main] INFO  (DfCreateSchemaProcess#createSchema():297) - *               *
+2025-09-07 14:51:21,482 [main] INFO  (DfCreateSchemaProcess#createSchema():298) - * * * * * * * * *
+2025-09-07 14:51:21,489 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-00-system.sql
+2025-09-07 14:51:21,496 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:changeUser(system)#
+-- #df:checkUser(mainSchema)#
+create database maihamadb
+2025-09-07 14:51:21,498 [main] INFO  (DfCreateSchemaProcess$1#dispatch():325) - ...Creating a connection to system
+2025-09-07 14:51:21,500 [main] INFO  (DfReplaceSchemaProperties#createAdditionalUserConnection():539) - ...Creating a connection for additional user: root
+2025-09-07 14:51:21,599 [main] INFO  (DfCreateSchemaProcess$1#dispatch():351) - ...Saying good-bye to the user 'system' because of checked: [mainSchema]
+2025-09-07 14:51:21,605 [main] INFO  (DfCreateSchemaProcess$1#dispatch():353) -  -> Can't create database 'maihamadb'; database exists
+2025-09-07 14:51:21,611 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#isTargetSql():463) - ...Reviving the user 'system' until the end of this SQL file
+2025-09-07 14:51:21,626 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:reviveUser()#
+-- #df:checkUser(mainUser, grant)#
+create user maihamadb@localhost identified by 'maihamadb'
+2025-09-07 14:51:21,661 [main] INFO  (DfCreateSchemaProcess$1#dispatch():351) - ...Saying good-bye to the user 'system' because of checked: [mainUser, grant]
+2025-09-07 14:51:21,681 [main] INFO  (DfCreateSchemaProcess$1#dispatch():353) -  -> Operation CREATE USER failed for 'maihamadb'@'localhost'
+2025-09-07 14:51:21,682 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#isTargetSql():463) - ...Reviving the user 'system' until the end of this SQL file
+2025-09-07 14:51:21,683 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:reviveUser()#
+-- #df:checkUser(mainUser, grant)#
+grant all privileges on maihamadb.* to maihamadb@localhost
+2025-09-07 14:51:21,690 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - flush privileges
+2025-09-07 14:51:21,709 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=2 failure=0
+2025-09-07 14:51:21,731 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-10-basic.sql
+2025-09-07 14:51:21,731 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#restoreRevivedUser():400) - ...Saying good-bye to the user 'system' again
+2025-09-07 14:51:21,732 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#restoreRevivedUser():404) - ...Clearing revived users
+2025-09-07 14:51:21,732 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#restoreCurrentUser():411) - ...Coming back to the main user from the user 'system'
+2025-09-07 14:51:21,740 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table `MEMBER`(
+    MEMBER_ID INTEGER AUTO_INCREMENT NOT NULL COMMENT '会員ID: 会員を識別するID。連番として基本的に自動採番される。
+（会員IDだけに限らず）採番方法はDBMSによって変わる。',
+    MEMBER_NAME VARCHAR(160) NOT NULL COMMENT '会員名称: 会員のフルネームの名称。',
+    MEMBER_ACCOUNT VARCHAR(50) NOT NULL COMMENT '会員アカウント: 会員がログイン時に利用するアカウントNO。',
+    MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT '会員ステータスコード',
+    FORMALIZED_DATETIME DATETIME COMMENT '正式会員日時: 会員が正式に確定した日時。一度確定したら更新されない。
+仮会員のときはnull。',
+    BIRTHDATE DATE COMMENT '生年月日: 必須項目ではないので、このデータがない会員もいる。',
+    REGISTER_DATETIME DATETIME NOT NULL COMMENT '登録日時: レコードが登録された日時。共通カラムの一つ。',
+    REGISTER_USER VARCHAR(200) NOT NULL COMMENT '登録ユーザ: レコードを登録したユーザ。共通カラムの一つ。',
+    UPDATE_DATETIME DATETIME NOT NULL COMMENT '更新日時: レコードが（最後に）更新された日時。共通カラムの一つ。',
+    UPDATE_USER VARCHAR(200) NOT NULL COMMENT '更新ユーザ: レコードを更新したユーザ。',
+    VERSION_NO BIGINT NOT NULL COMMENT 'バージョンNO: レコードのバージョンを示すNO。
+更新回数と等しく、主に排他制御のために利用される。',
+    PRIMARY KEY (MEMBER_ID),
+    UNIQUE (MEMBER_ACCOUNT)
+) COMMENT='会員: 会員登録時にデータが登録される。
+基本的に物理削除はなく、退会したらステータスが退会会員になる。'
+2025-09-07 14:51:21,869 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_ADDRESS(
+    MEMBER_ADDRESS_ID INTEGER AUTO_INCREMENT NOT NULL COMMENT '会員住所ID: 会員住所を識別するID。
+履歴分も含むテーブルなので、これ自体はFKではない。',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。
+履歴分を含むため、これだけではユニークにはならない。',
+    VALID_BEGIN_DATE DATE NOT NULL COMMENT '有効開始日: 一つの有効期間の開始を示す日付。
+前の有効終了日の次の日の値が格納される。',
+    VALID_END_DATE DATE NOT NULL COMMENT '有効終了日: 有効期間の終了日。
+次の有効開始日の一日前の値が格納される。
+ただし、次の有効期間がない場合は 9999/12/31 となる。',
+    ADDRESS VARCHAR(200) NOT NULL COMMENT '住所: まるごと住所',
+    REGION_ID INTEGER NOT NULL COMMENT '地域ID: 地域を参照するID。
+ここでは特に住所の内容と連動しているわけではない。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ADDRESS_ID),
+    UNIQUE (MEMBER_ID, VALID_BEGIN_DATE)
+) COMMENT='会員住所情報: 会員の住所に関する情報。
+同時に有効期間ごとに履歴管理されている。'
+2025-09-07 14:51:21,965 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_LOGIN(
+    MEMBER_LOGIN_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '会員ログインID',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID',
+    LOGIN_DATETIME DATETIME NOT NULL COMMENT 'ログイン日時: ログインした瞬間の日時。',
+    MOBILE_LOGIN_FLG INTEGER NOT NULL COMMENT 'モバイルログインフラグ: モバイル機器からのログインか否か。',
+    LOGIN_MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT 'ログイン会員ステータスコード: ログイン時の会員ステータス',
+    PRIMARY KEY (MEMBER_LOGIN_ID),
+    UNIQUE (MEMBER_ID, LOGIN_DATETIME)
+) COMMENT='会員ログイン情報: ログインするたびに登録されるログイン履歴。'
+2025-09-07 14:51:22,016 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_SECURITY(
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: そのまま one-to-one を構成するためのFKとなる。',
+    LOGIN_PASSWORD VARCHAR(50) NOT NULL COMMENT 'ログインパスワード: ログイン時に利用するパスワード。
+本当は良くないが、Exampleなのでひとまず暗号化していない。',
+    REMINDER_QUESTION VARCHAR(50) NOT NULL COMMENT 'リマインダ質問: パスワードを忘れた際のリマインダ機能における質問の内容。',
+    REMINDER_ANSWER VARCHAR(50) NOT NULL COMMENT 'リマインダ回答: パスワードを忘れた際のリマインダ機能における質問の答え。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員セキュリティ情報: 会員とは one-to-one で、会員一人につき必ず一つのセキュリティ情報がある'
+2025-09-07 14:51:22,079 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_SERVICE(
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。ユニークなので、会員とは one-to-one の関係に。',
+    AKIRAKANI_OKASHII_KARAMU_MEI INTEGER NOT NULL COMMENT 'サービスポイント数: 会員が現在利用できるサービスポイントの数。
+基本的に、購入時には増えてポイントを使ったら減る。',
+    SERVICE_RANK_CODE CHAR(3) NOT NULL COMMENT 'サービスランクコード: サービスランクを参照するコード。
+どんなランクがあるのかドキドキですね。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員サービス: 会員のサービス情報（ポイントサービスなど）。'
+2025-09-07 14:51:22,125 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_WITHDRAWAL(
+    MEMBER_ID INTEGER NOT NULL,
+    WITHDRAWAL_REASON_CODE CHAR(3) COMMENT '退会理由コード: 退会した定型理由を参照するコード。
+何も言わずに退会する会員もいるので必須項目ではない。',
+    WITHDRAWAL_REASON_INPUT_TEXT TEXT COMMENT '退会理由入力テキスト: 会員がフリーテキストで入力できる退会理由。
+もう言いたいこと言ってもらう感じ。',
+    WITHDRAWAL_DATETIME DATETIME NOT NULL COMMENT '退会日時: 退会した瞬間の日時。
+正式会員日時と違い、こっちはone-to-oneの別テーブルで。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員退会情報: 退会会員の退会に関する詳細な情報。
+退会会員のみデータが存在する。'
+2025-09-07 14:51:22,194 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PURCHASE(
+    PURCHASE_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '購入ID: 連番',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。
+購入を識別する自然キー（複合ユニーク制約）の筆頭要素。',
+    PRODUCT_ID INTEGER NOT NULL COMMENT '商品ID: 商品を参照するID。',
+    PURCHASE_DATETIME DATETIME NOT NULL COMMENT '購入日時: 購入した瞬間の日時。',
+    PURCHASE_COUNT INTEGER NOT NULL COMMENT '購入数量: 購入した商品の（一回の購入における）数量。',
+    PURCHASE_PRICE INTEGER NOT NULL COMMENT '購入価格: 購入によって実際に会員が支払った（支払う予定の）価格。
+基本は商品の定価に購入数量を掛けたものになるが、
+ポイント利用や割引があったりと必ずしもそうはならない。',
+    PAYMENT_COMPLETE_FLG INTEGER NOT NULL COMMENT '支払完了フラグ: この購入に関しての支払いが完了しているか否か。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (PURCHASE_ID),
+    UNIQUE (MEMBER_ID, PRODUCT_ID, PURCHASE_DATETIME),
+    KEY (MEMBER_ID),
+    KEY (PRODUCT_ID)
+) COMMENT='購入: 一つの商品に対する一回の購入を表現する。
+一回の購入で一つの商品を複数個買うこともある。'
+2025-09-07 14:51:22,290 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PURCHASE_PAYMENT(
+    PURCHASE_PAYMENT_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '購入支払ID: 連番',
+    PURCHASE_ID BIGINT NOT NULL COMMENT '購入ID: 支払い対象の購入へのID',
+    PAYMENT_AMOUNT DECIMAL(10,2) NOT NULL COMMENT '支払金額: 支払った金額。さて、小数点なのはなぜでしょう？',
+    PAYMENT_DATETIME DATETIME NOT NULL COMMENT '支払日時: 支払ったときの日時',
+    PAYMENT_METHOD_CODE CHAR(3) NOT NULL COMMENT '支払方法コード: 手渡しや銀行振込など',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    PRIMARY KEY (PURCHASE_PAYMENT_ID)
+) COMMENT='購入支払: 購入に対する支払。
+分割払いもできるのでmanyとなり、会員からの孫テーブルのテストができてうれしい。'
+2025-09-07 14:51:22,333 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT(
+    PRODUCT_ID INTEGER AUTO_INCREMENT NOT NULL,
+    PRODUCT_NAME VARCHAR(50) NOT NULL COMMENT '商品名称',
+    PRODUCT_HANDLE_CODE VARCHAR(100) NOT NULL COMMENT '商品ハンドルコード: 商品を識別する業務上のコード。',
+    PRODUCT_CATEGORY_CODE CHAR(3) NOT NULL,
+    PRODUCT_STATUS_CODE CHAR(3) NOT NULL,
+    REGULAR_PRICE INTEGER COMMENT '定価',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (PRODUCT_ID),
+    UNIQUE (PRODUCT_HANDLE_CODE)
+) COMMENT='商品'
+2025-09-07 14:51:22,436 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT_CATEGORY(
+    PRODUCT_CATEGORY_CODE CHAR(3) NOT NULL COMMENT '商品カテゴリコード',
+    PRODUCT_CATEGORY_NAME VARCHAR(50) NOT NULL COMMENT '商品カテゴリ名称',
+    PARENT_CATEGORY_CODE CHAR(3) COMMENT '親カテゴリコード: 最上位の場合はデータなし。',
+    PRIMARY KEY (PRODUCT_CATEGORY_CODE)
+) COMMENT='商品カテゴリ: 商品のカテゴリを表現するマスタ。
+自己参照の階層になっている。'
+2025-09-07 14:51:22,481 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT_STATUS(
+    PRODUCT_STATUS_CODE CHAR(3) NOT NULL COMMENT '商品ステータスコード',
+    PRODUCT_STATUS_NAME VARCHAR(50) NOT NULL COMMENT '商品ステータス名称',
+    PRIMARY KEY (PRODUCT_STATUS_CODE)
+) COMMENT='商品ステータス'
+2025-09-07 14:51:22,550 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table REGION(
+    REGION_ID INTEGER NOT NULL COMMENT '地域ID',
+    REGION_NAME VARCHAR(50) NOT NULL COMMENT '地域名称',
+    PRIMARY KEY (REGION_ID)
+) COMMENT='地域: 主に会員の住所に対応する地域。
+かなりざっくりした感じではある。'
+2025-09-07 14:51:22,648 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table SERVICE_RANK(
+    SERVICE_RANK_CODE CHAR(3) NOT NULL COMMENT 'サービスランクコード: サービスランクを識別するコード。',
+    SERVICE_RANK_NAME VARCHAR(50) NOT NULL COMMENT 'サービスランク名称: サービスランクの名称。
+（ゴールドとかプラチナとか基本的には威厳のある名前）',
+    SERVICE_POINT_INCIDENCE NUMERIC(5, 3) NOT NULL COMMENT 'サービスポイント発生率: 購入ごとのサービスポイントの発生率。
+購入価格にこの値をかけた数が発生ポイント。',
+    NEW_ACCEPTABLE_FLG INTEGER NOT NULL COMMENT '新規受け入れ可能フラグ: このランクへの新規受け入れができるかどうか。',
+    DESCRIPTION VARCHAR(200) NOT NULL,
+    DISPLAY_ORDER INTEGER NOT NULL,
+    PRIMARY KEY (SERVICE_RANK_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='サービスランク: 会員のサービスレベルを表現するランク。
+（ゴールドとかプラチナとか）'
+2025-09-07 14:51:22,760 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_STATUS(
+    MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT '会員ステータスコード: 会員ステータスを識別するコード。',
+    MEMBER_STATUS_NAME VARCHAR(50) NOT NULL COMMENT '会員ステータス名称',
+    DESCRIPTION VARCHAR(200) NOT NULL COMMENT '説明: 会員ステータスそれぞれの説明。
+気の利いた説明があるとディベロッパーがとても助かる。',
+    DISPLAY_ORDER INTEGER NOT NULL COMMENT '表示順: UI上のステータスの表示順を示すNO。
+並べるときは、このカラムに対して昇順のソート条件にする。',
+    PRIMARY KEY (MEMBER_STATUS_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='会員ステータス'
+2025-09-07 14:51:22,892 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table WITHDRAWAL_REASON(
+    WITHDRAWAL_REASON_CODE CHAR(3) NOT NULL COMMENT '退会理由コード',
+    WITHDRAWAL_REASON_TEXT TEXT NOT NULL COMMENT '退会理由テキスト: 退会理由の内容。テキスト形式なので目いっぱい書けるが、
+そうするとUI側できれいに見せるのが大変でしょうね。',
+    DISPLAY_ORDER INTEGER NOT NULL COMMENT '表示順',
+    PRIMARY KEY (WITHDRAWAL_REASON_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='退会理由: 会員に選ばせる定型的な退会理由のマスタ。'
+2025-09-07 14:51:23,042 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table `MEMBER` add constraint FK_MEMBER_MEMBER_STATUS 
+    foreign key (MEMBER_STATUS_CODE) references MEMBER_STATUS (MEMBER_STATUS_CODE)
+2025-09-07 14:51:23,350 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_ADDRESS add constraint FK_MEMBER_ADDRESS_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:51:23,468 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_ADDRESS add constraint FK_MEMBER_ADDRESS_REGION 
+    foreign key (REGION_ID) references REGION (REGION_ID)
+2025-09-07 14:51:23,603 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_LOGIN add constraint FK_MEMBER_LOGIN_MEMBER_STATUS 
+    foreign key (LOGIN_MEMBER_STATUS_CODE) references MEMBER_STATUS (MEMBER_STATUS_CODE)
+2025-09-07 14:51:23,738 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_LOGIN add constraint FK_MEMBER_LOGIN_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:51:23,852 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SERVICE add constraint FK_MEMBER_SERVICE_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:51:23,971 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SERVICE add constraint FK_MEMBER_SERVICE_SERVICE_RANK_CODE 
+    foreign key (SERVICE_RANK_CODE) references SERVICE_RANK (SERVICE_RANK_CODE)
+2025-09-07 14:51:24,117 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SECURITY add constraint FK_MEMBER_SECURITY_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:51:24,224 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_WITHDRAWAL add constraint FK_MEMBER_WITHDRAWAL_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:51:24,361 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_WITHDRAWAL add constraint FK_MEMBER_WITHDRAWAL_WITHDRAWAL_REASON 
+    foreign key (WITHDRAWAL_REASON_CODE) references WITHDRAWAL_REASON (WITHDRAWAL_REASON_CODE)
+2025-09-07 14:51:24,501 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE add constraint FK_PURCHASE_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:51:24,630 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE add constraint FK_PURCHASE_PRODUCT 
+    foreign key (PRODUCT_ID) references PRODUCT (PRODUCT_ID)
+2025-09-07 14:51:24,770 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE_PAYMENT add constraint FK_PURCHASE_PAYMENT_PURCHASE 
+    foreign key (PURCHASE_ID) references PURCHASE (PURCHASE_ID)
+2025-09-07 14:51:24,903 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT add constraint FK_PRODUCT_PRODUCT_CATEGORY 
+    foreign key (PRODUCT_CATEGORY_CODE) references PRODUCT_CATEGORY (PRODUCT_CATEGORY_CODE)
+2025-09-07 14:51:25,060 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT add constraint FK_PRODUCT_PRODUCT_STATUS 
+    foreign key (PRODUCT_STATUS_CODE) references PRODUCT_STATUS (PRODUCT_STATUS_CODE)
+2025-09-07 14:51:25,282 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT_CATEGORY add constraint FK_PRODUCT_CATEGORY_PARENT 
+    foreign key (PARENT_CATEGORY_CODE) references PRODUCT_CATEGORY (PRODUCT_CATEGORY_CODE)
+2025-09-07 14:51:25,404 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_MEMBER_NAME on `MEMBER`(MEMBER_NAME)
+2025-09-07 14:51:25,528 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_FORMALIZED_DATETIME on `MEMBER`(FORMALIZED_DATETIME)
+2025-09-07 14:51:25,653 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_LOGIN_DATETIME on MEMBER_LOGIN(LOGIN_DATETIME)
+2025-09-07 14:51:25,705 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_SERVICE_POINT_COUNT on MEMBER_SERVICE(AKIRAKANI_OKASHII_KARAMU_MEI)
+2025-09-07 14:51:25,746 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PRODUCT_DATETIME on PURCHASE(PRODUCT_ID, PURCHASE_DATETIME)
+2025-09-07 14:51:25,855 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_DATETIME_MEMBER on PURCHASE(PURCHASE_DATETIME, MEMBER_ID)
+2025-09-07 14:51:25,904 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PRICE on PURCHASE(PURCHASE_PRICE)
+2025-09-07 14:51:26,010 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PAYMENT_DATETIME on PURCHASE_PAYMENT(PAYMENT_DATETIME, PAYMENT_AMOUNT)
+2025-09-07 14:51:26,052 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PRODUCT_PRODUCT_NAME on PRODUCT(PRODUCT_NAME)
+2025-09-07 14:51:26,156 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=40 failure=0
+2025-09-07 14:51:26,158 [main] INFO  (DfSqlFileFireMan#fire():93) - Create Schema: success=42, failure=0 (in 2 files)
+2025-09-07 14:51:26,164 [main] INFO  (DfCreateSchemaProcess#destroyChangeUserConnection():594) - ...Closing connections to change-users: [system]
+2025-09-07 14:51:26,278 [main] INFO  (DfLoadDataProcess#execute():133) - 
+2025-09-07 14:51:26,292 [main] INFO  (DfLoadDataProcess#execute():134) - * * * * * * * * * * *
+2025-09-07 14:51:26,292 [main] INFO  (DfLoadDataProcess#execute():135) - *                   *
+2025-09-07 14:51:26,297 [main] INFO  (DfLoadDataProcess#execute():136) - * Load Data         *
+2025-09-07 14:51:26,304 [main] INFO  (DfLoadDataProcess#execute():137) - *                   *
+2025-09-07 14:51:26,305 [main] INFO  (DfLoadDataProcess#execute():138) - * * * * * * * * * * *
+2025-09-07 14:51:26,346 [main] INFO  (DfTakeFinallyProcess#takeFinally():244) - 
+2025-09-07 14:51:26,347 [main] INFO  (DfTakeFinallyProcess#takeFinally():245) - * * * * * * * **
+2025-09-07 14:51:26,348 [main] INFO  (DfTakeFinallyProcess#takeFinally():246) - *              *
+2025-09-07 14:51:26,349 [main] INFO  (DfTakeFinallyProcess#takeFinally():247) - * Take Finally *
+2025-09-07 14:51:26,349 [main] INFO  (DfTakeFinallyProcess#takeFinally():248) - *              *
+2025-09-07 14:51:26,350 [main] INFO  (DfTakeFinallyProcess#takeFinally():249) - * * * * * * * **
+2025-09-07 14:51:26,444 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: take-finally.sql
+2025-09-07 14:51:26,446 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=0 failure=0
+2025-09-07 14:51:26,447 [main] INFO  (DfSqlFileFireMan#fire():93) - Take Finally: success=0, failure=0 (in 1 files)
+2025-09-07 14:51:26,451 [main] INFO  (DfDataSourceHandler#destroy():120) - ...closeReally()
+2025-09-07 14:51:26,458 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m11s195ms
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql (MySQL 8.0.43)
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {password=, user=root}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+
+ Create Schema: success=42, failure=0 (in 2 files) - 00m07s219ms
+  (Initialize Schema) - 00m02s498ms
+  (Create Schema) - 00m04s685ms
+  o replace-schema-00-system.sql
+  o replace-schema-10-basic.sql
+
+ Load Data: *empty loading - 00m00s036ms
+  - (no data file)
+
+ Take Finally: success=0, failure=0 (in 1 files) - 00m00s104ms
+  o take-finally.sql
+_/_/_/_/_/_/_/_/_/_/ {ReplaceSchema}
+2025-09-07 14:58:21,967 [main] INFO  (DfReplaceSchemaTask#begin():94) - +------------------------------------------+
+2025-09-07 14:58:21,973 [main] INFO  (DfReplaceSchemaTask#begin():95) - |                                          |
+2025-09-07 14:58:21,974 [main] INFO  (DfReplaceSchemaTask#begin():96) - |              ReplaceSchema               |
+2025-09-07 14:58:21,982 [main] INFO  (DfReplaceSchemaTask#begin():104) - |                                          |
+2025-09-07 14:58:22,047 [main] INFO  (DfReplaceSchemaTask#begin():105) - +------------------------------------------+
+2025-09-07 14:58:22,080 [main] INFO  (DfReplaceSchemaTask#waitBeforeReps():423) - ...Waiting for your GO SIGN from stdin before ReplaceSchema:
+2025-09-07 14:58:24,431 [main] INFO  (DfDataSourceHandler#prepare():78) - ...Preparing data source:
+2025-09-07 14:58:24,448 [main] INFO  (DfDataSourceHandler#prepare():79) -   driver = com.mysql.jdbc.Driver
+2025-09-07 14:58:24,452 [main] INFO  (DfDataSourceHandler#prepare():80) -   url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+2025-09-07 14:58:24,453 [main] INFO  (DfDataSourceHandler#prepare():81) -   user   = maihamadb
+2025-09-07 14:58:24,470 [main] INFO  (DfDataSourceHandler#createConnection():166) - ...Connecting to database by data source:
+2025-09-07 14:58:25,568 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():233) -   product = MySQL 8.0.43
+2025-09-07 14:58:25,568 [main] INFO  (DfDataSourceHandler#setupConnectionMetaInfo():234) -   driver  = MySQL Connector Java mysql-connector-java-5.1.49 ( Revision: ad86f36e100e104cd926c6b81c8cab9565750116 ) for JDBC 4.0
+2025-09-07 14:58:25,581 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():253) - 
+2025-09-07 14:58:25,582 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():254) - * * * * * * * * * * *
+2025-09-07 14:58:25,582 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():255) - *                   *
+2025-09-07 14:58:25,583 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():256) - * Initialize Schema *
+2025-09-07 14:58:25,583 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():257) - *                   *
+2025-09-07 14:58:25,583 [main] INFO  (DfCreateSchemaProcess#initializeSchemaMainDrop():258) - * * * * * * * * * * *
+2025-09-07 14:58:25,619 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:58:25,620 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:58:25,621 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:58:25,778 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_address
+2025-09-07 14:58:25,916 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_login
+2025-09-07 14:58:25,993 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_security
+2025-09-07 14:58:26,098 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_service
+2025-09-07 14:58:26,207 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table member_withdrawal
+2025-09-07 14:58:26,304 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - truncate table purchase_payment
+2025-09-07 14:58:26,346 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member drop foreign key FK_MEMBER_MEMBER_STATUS
+2025-09-07 14:58:26,476 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_address drop foreign key FK_MEMBER_ADDRESS_MEMBER
+2025-09-07 14:58:26,507 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_address drop foreign key FK_MEMBER_ADDRESS_REGION
+2025-09-07 14:58:26,542 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_login drop foreign key FK_MEMBER_LOGIN_MEMBER_STATUS
+2025-09-07 14:58:26,578 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_login drop foreign key FK_MEMBER_LOGIN_MEMBER
+2025-09-07 14:58:26,605 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_security drop foreign key FK_MEMBER_SECURITY_MEMBER
+2025-09-07 14:58:26,676 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_service drop foreign key FK_MEMBER_SERVICE_MEMBER
+2025-09-07 14:58:26,780 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_service drop foreign key FK_MEMBER_SERVICE_SERVICE_RANK_CODE
+2025-09-07 14:58:26,813 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_withdrawal drop foreign key FK_MEMBER_WITHDRAWAL_MEMBER
+2025-09-07 14:58:26,848 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table member_withdrawal drop foreign key FK_MEMBER_WITHDRAWAL_WITHDRAWAL_REASON
+2025-09-07 14:58:26,897 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table product drop foreign key FK_PRODUCT_PRODUCT_CATEGORY
+2025-09-07 14:58:27,001 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table product drop foreign key FK_PRODUCT_PRODUCT_STATUS
+2025-09-07 14:58:27,040 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table product_category drop foreign key FK_PRODUCT_CATEGORY_PARENT
+2025-09-07 14:58:27,077 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table purchase drop foreign key FK_PURCHASE_MEMBER
+2025-09-07 14:58:27,191 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table purchase drop foreign key FK_PURCHASE_PRODUCT
+2025-09-07 14:58:27,237 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - alter table purchase_payment drop foreign key FK_PURCHASE_PAYMENT_PURCHASE
+2025-09-07 14:58:27,312 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member
+2025-09-07 14:58:27,399 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_address
+2025-09-07 14:58:27,502 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_login
+2025-09-07 14:58:27,590 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_security
+2025-09-07 14:58:27,671 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_service
+2025-09-07 14:58:27,706 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_status
+2025-09-07 14:58:27,723 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table member_withdrawal
+2025-09-07 14:58:27,743 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table product
+2025-09-07 14:58:27,800 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table product_category
+2025-09-07 14:58:27,823 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table product_status
+2025-09-07 14:58:27,843 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table purchase
+2025-09-07 14:58:27,894 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table purchase_payment
+2025-09-07 14:58:27,943 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table region
+2025-09-07 14:58:28,025 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table service_rank
+2025-09-07 14:58:28,074 [main] INFO  (DfSchemaInitializerJdbc#logReplaceSql():639) - drop table withdrawal_reason
+2025-09-07 14:58:28,199 [main] INFO  (DfCreateSchemaProcess#createSchema():293) - 
+2025-09-07 14:58:28,201 [main] INFO  (DfCreateSchemaProcess#createSchema():294) - * * * * * * * * *
+2025-09-07 14:58:28,203 [main] INFO  (DfCreateSchemaProcess#createSchema():295) - *               *
+2025-09-07 14:58:28,204 [main] INFO  (DfCreateSchemaProcess#createSchema():296) - * Create Schema *
+2025-09-07 14:58:28,207 [main] INFO  (DfCreateSchemaProcess#createSchema():297) - *               *
+2025-09-07 14:58:28,209 [main] INFO  (DfCreateSchemaProcess#createSchema():298) - * * * * * * * * *
+2025-09-07 14:58:28,217 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-00-system.sql
+2025-09-07 14:58:28,226 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:changeUser(system)#
+-- #df:checkUser(mainSchema)#
+create database maihamadb
+2025-09-07 14:58:28,230 [main] INFO  (DfCreateSchemaProcess$1#dispatch():325) - ...Creating a connection to system
+2025-09-07 14:58:28,232 [main] INFO  (DfReplaceSchemaProperties#createAdditionalUserConnection():539) - ...Creating a connection for additional user: root
+2025-09-07 14:58:28,357 [main] INFO  (DfCreateSchemaProcess$1#dispatch():351) - ...Saying good-bye to the user 'system' because of checked: [mainSchema]
+2025-09-07 14:58:28,403 [main] INFO  (DfCreateSchemaProcess$1#dispatch():353) -  -> Can't create database 'maihamadb'; database exists
+2025-09-07 14:58:28,419 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#isTargetSql():463) - ...Reviving the user 'system' until the end of this SQL file
+2025-09-07 14:58:28,419 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:reviveUser()#
+-- #df:checkUser(mainUser, grant)#
+create user maihamadb@localhost identified by 'maihamadb'
+2025-09-07 14:58:28,456 [main] INFO  (DfCreateSchemaProcess$1#dispatch():351) - ...Saying good-bye to the user 'system' because of checked: [mainUser, grant]
+2025-09-07 14:58:28,482 [main] INFO  (DfCreateSchemaProcess$1#dispatch():353) -  -> Operation CREATE USER failed for 'maihamadb'@'localhost'
+2025-09-07 14:58:28,482 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#isTargetSql():463) - ...Reviving the user 'system' until the end of this SQL file
+2025-09-07 14:58:28,483 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+-- #df:reviveUser()#
+-- #df:checkUser(mainUser, grant)#
+grant all privileges on maihamadb.* to maihamadb@localhost
+2025-09-07 14:58:28,492 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - flush privileges
+2025-09-07 14:58:28,529 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=2 failure=0
+2025-09-07 14:58:28,530 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: replace-schema-10-basic.sql
+2025-09-07 14:58:28,530 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#restoreRevivedUser():400) - ...Saying good-bye to the user 'system' again
+2025-09-07 14:58:28,531 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#restoreRevivedUser():404) - ...Clearing revived users
+2025-09-07 14:58:28,531 [main] INFO  (DfCreateSchemaProcess$DfSqlFileRunnerExecuteCreateSchema#restoreCurrentUser():411) - ...Coming back to the main user from the user 'system'
+2025-09-07 14:58:28,542 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table `MEMBER`(
+    MEMBER_ID INTEGER AUTO_INCREMENT NOT NULL COMMENT '会員ID: 会員を識別するID。連番として基本的に自動採番される。
+（会員IDだけに限らず）採番方法はDBMSによって変わる。',
+    MEMBER_NAME VARCHAR(160) NOT NULL COMMENT '会員名称: 会員のフルネームの名称。',
+    MEMBER_ACCOUNT VARCHAR(50) NOT NULL COMMENT '会員アカウント: 会員がログイン時に利用するアカウントNO。',
+    MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT '会員ステータスコード',
+    FORMALIZED_DATETIME DATETIME COMMENT '正式会員日時: 会員が正式に確定した日時。一度確定したら更新されない。
+仮会員のときはnull。',
+    BIRTHDATE DATE COMMENT '生年月日: 必須項目ではないので、このデータがない会員もいる。',
+    REGISTER_DATETIME DATETIME NOT NULL COMMENT '登録日時: レコードが登録された日時。共通カラムの一つ。',
+    REGISTER_USER VARCHAR(200) NOT NULL COMMENT '登録ユーザ: レコードを登録したユーザ。共通カラムの一つ。',
+    UPDATE_DATETIME DATETIME NOT NULL COMMENT '更新日時: レコードが（最後に）更新された日時。共通カラムの一つ。',
+    UPDATE_USER VARCHAR(200) NOT NULL COMMENT '更新ユーザ: レコードを更新したユーザ。',
+    VERSION_NO BIGINT NOT NULL COMMENT 'バージョンNO: レコードのバージョンを示すNO。
+更新回数と等しく、主に排他制御のために利用される。',
+    PRIMARY KEY (MEMBER_ID),
+    UNIQUE (MEMBER_ACCOUNT)
+) COMMENT='会員: 会員登録時にデータが登録される。
+基本的に物理削除はなく、退会したらステータスが退会会員になる。'
+2025-09-07 14:58:28,713 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_ADDRESS(
+    MEMBER_ADDRESS_ID INTEGER AUTO_INCREMENT NOT NULL COMMENT '会員住所ID: 会員住所を識別するID。
+履歴分も含むテーブルなので、これ自体はFKではない。',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。
+履歴分を含むため、これだけではユニークにはならない。',
+    VALID_BEGIN_DATE DATE NOT NULL COMMENT '有効開始日: 一つの有効期間の開始を示す日付。
+前の有効終了日の次の日の値が格納される。',
+    VALID_END_DATE DATE NOT NULL COMMENT '有効終了日: 有効期間の終了日。
+次の有効開始日の一日前の値が格納される。
+ただし、次の有効期間がない場合は 9999/12/31 となる。',
+    ADDRESS VARCHAR(200) NOT NULL COMMENT '住所: まるごと住所',
+    REGION_ID INTEGER NOT NULL COMMENT '地域ID: 地域を参照するID。
+ここでは特に住所の内容と連動しているわけではない。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ADDRESS_ID),
+    UNIQUE (MEMBER_ID, VALID_BEGIN_DATE)
+) COMMENT='会員住所情報: 会員の住所に関する情報。
+同時に有効期間ごとに履歴管理されている。'
+2025-09-07 14:58:28,824 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_LOGIN(
+    MEMBER_LOGIN_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '会員ログインID',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID',
+    LOGIN_DATETIME DATETIME NOT NULL COMMENT 'ログイン日時: ログインした瞬間の日時。',
+    MOBILE_LOGIN_FLG INTEGER NOT NULL COMMENT 'モバイルログインフラグ: モバイル機器からのログインか否か。',
+    LOGIN_MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT 'ログイン会員ステータスコード: ログイン時の会員ステータス',
+    PRIMARY KEY (MEMBER_LOGIN_ID),
+    UNIQUE (MEMBER_ID, LOGIN_DATETIME)
+) COMMENT='会員ログイン情報: ログインするたびに登録されるログイン履歴。'
+2025-09-07 14:58:28,975 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_SECURITY(
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: そのまま one-to-one を構成するためのFKとなる。',
+    LOGIN_PASSWORD VARCHAR(50) NOT NULL COMMENT 'ログインパスワード: ログイン時に利用するパスワード。
+本当は良くないが、Exampleなのでひとまず暗号化していない。',
+    REMINDER_QUESTION VARCHAR(50) NOT NULL COMMENT 'リマインダ質問: パスワードを忘れた際のリマインダ機能における質問の内容。',
+    REMINDER_ANSWER VARCHAR(50) NOT NULL COMMENT 'リマインダ回答: パスワードを忘れた際のリマインダ機能における質問の答え。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員セキュリティ情報: 会員とは one-to-one で、会員一人につき必ず一つのセキュリティ情報がある'
+2025-09-07 14:58:29,086 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_SERVICE(
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。ユニークなので、会員とは one-to-one の関係に。',
+    AKIRAKANI_OKASHII_KARAMU_MEI INTEGER NOT NULL COMMENT 'サービスポイント数: 会員が現在利用できるサービスポイントの数。
+基本的に、購入時には増えてポイントを使ったら減る。',
+    SERVICE_RANK_CODE CHAR(3) NOT NULL COMMENT 'サービスランクコード: サービスランクを参照するコード。
+どんなランクがあるのかドキドキですね。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員サービス: 会員のサービス情報（ポイントサービスなど）。'
+2025-09-07 14:58:29,151 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_WITHDRAWAL(
+    MEMBER_ID INTEGER NOT NULL,
+    WITHDRAWAL_REASON_CODE CHAR(3) COMMENT '退会理由コード: 退会した定型理由を参照するコード。
+何も言わずに退会する会員もいるので必須項目ではない。',
+    WITHDRAWAL_REASON_INPUT_TEXT TEXT COMMENT '退会理由入力テキスト: 会員がフリーテキストで入力できる退会理由。
+もう言いたいこと言ってもらう感じ。',
+    WITHDRAWAL_DATETIME DATETIME NOT NULL COMMENT '退会日時: 退会した瞬間の日時。
+正式会員日時と違い、こっちはone-to-oneの別テーブルで。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    PRIMARY KEY (MEMBER_ID)
+) COMMENT='会員退会情報: 退会会員の退会に関する詳細な情報。
+退会会員のみデータが存在する。'
+2025-09-07 14:58:29,187 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PURCHASE(
+    PURCHASE_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '購入ID: 連番',
+    MEMBER_ID INTEGER NOT NULL COMMENT '会員ID: 会員を参照するID。
+購入を識別する自然キー（複合ユニーク制約）の筆頭要素。',
+    PRODUCT_ID INTEGER NOT NULL COMMENT '商品ID: 商品を参照するID。',
+    PURCHASE_DATETIME DATETIME NOT NULL COMMENT '購入日時: 購入した瞬間の日時。',
+    PURCHASE_COUNT INTEGER NOT NULL COMMENT '購入数量: 購入した商品の（一回の購入における）数量。',
+    PURCHASE_PRICE INTEGER NOT NULL COMMENT '購入価格: 購入によって実際に会員が支払った（支払う予定の）価格。
+基本は商品の定価に購入数量を掛けたものになるが、
+ポイント利用や割引があったりと必ずしもそうはならない。',
+    PAYMENT_COMPLETE_FLG INTEGER NOT NULL COMMENT '支払完了フラグ: この購入に関しての支払いが完了しているか否か。',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (PURCHASE_ID),
+    UNIQUE (MEMBER_ID, PRODUCT_ID, PURCHASE_DATETIME),
+    KEY (MEMBER_ID),
+    KEY (PRODUCT_ID)
+) COMMENT='購入: 一つの商品に対する一回の購入を表現する。
+一回の購入で一つの商品を複数個買うこともある。'
+2025-09-07 14:58:29,295 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PURCHASE_PAYMENT(
+    PURCHASE_PAYMENT_ID BIGINT AUTO_INCREMENT NOT NULL COMMENT '購入支払ID: 連番',
+    PURCHASE_ID BIGINT NOT NULL COMMENT '購入ID: 支払い対象の購入へのID',
+    PAYMENT_AMOUNT DECIMAL(10,2) NOT NULL COMMENT '支払金額: 支払った金額。さて、小数点なのはなぜでしょう？',
+    PAYMENT_DATETIME DATETIME NOT NULL COMMENT '支払日時: 支払ったときの日時',
+    PAYMENT_METHOD_CODE CHAR(3) NOT NULL COMMENT '支払方法コード: 手渡しや銀行振込など',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    PRIMARY KEY (PURCHASE_PAYMENT_ID)
+) COMMENT='購入支払: 購入に対する支払。
+分割払いもできるのでmanyとなり、会員からの孫テーブルのテストができてうれしい。'
+2025-09-07 14:58:29,331 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT(
+    PRODUCT_ID INTEGER AUTO_INCREMENT NOT NULL,
+    PRODUCT_NAME VARCHAR(50) NOT NULL COMMENT '商品名称',
+    PRODUCT_HANDLE_CODE VARCHAR(100) NOT NULL COMMENT '商品ハンドルコード: 商品を識別する業務上のコード。',
+    PRODUCT_CATEGORY_CODE CHAR(3) NOT NULL,
+    PRODUCT_STATUS_CODE CHAR(3) NOT NULL,
+    REGULAR_PRICE INTEGER COMMENT '定価',
+    REGISTER_DATETIME DATETIME NOT NULL,
+    REGISTER_USER VARCHAR(200) NOT NULL,
+    UPDATE_DATETIME DATETIME NOT NULL,
+    UPDATE_USER VARCHAR(200) NOT NULL,
+    VERSION_NO BIGINT NOT NULL,
+    PRIMARY KEY (PRODUCT_ID),
+    UNIQUE (PRODUCT_HANDLE_CODE)
+) COMMENT='商品'
+2025-09-07 14:58:29,408 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT_CATEGORY(
+    PRODUCT_CATEGORY_CODE CHAR(3) NOT NULL COMMENT '商品カテゴリコード',
+    PRODUCT_CATEGORY_NAME VARCHAR(50) NOT NULL COMMENT '商品カテゴリ名称',
+    PARENT_CATEGORY_CODE CHAR(3) COMMENT '親カテゴリコード: 最上位の場合はデータなし。',
+    PRIMARY KEY (PRODUCT_CATEGORY_CODE)
+) COMMENT='商品カテゴリ: 商品のカテゴリを表現するマスタ。
+自己参照の階層になっている。'
+2025-09-07 14:58:29,442 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table PRODUCT_STATUS(
+    PRODUCT_STATUS_CODE CHAR(3) NOT NULL COMMENT '商品ステータスコード',
+    PRODUCT_STATUS_NAME VARCHAR(50) NOT NULL COMMENT '商品ステータス名称',
+    PRIMARY KEY (PRODUCT_STATUS_CODE)
+) COMMENT='商品ステータス'
+2025-09-07 14:58:29,506 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table REGION(
+    REGION_ID INTEGER NOT NULL COMMENT '地域ID',
+    REGION_NAME VARCHAR(50) NOT NULL COMMENT '地域名称',
+    PRIMARY KEY (REGION_ID)
+) COMMENT='地域: 主に会員の住所に対応する地域。
+かなりざっくりした感じではある。'
+2025-09-07 14:58:29,561 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table SERVICE_RANK(
+    SERVICE_RANK_CODE CHAR(3) NOT NULL COMMENT 'サービスランクコード: サービスランクを識別するコード。',
+    SERVICE_RANK_NAME VARCHAR(50) NOT NULL COMMENT 'サービスランク名称: サービスランクの名称。
+（ゴールドとかプラチナとか基本的には威厳のある名前）',
+    SERVICE_POINT_INCIDENCE NUMERIC(5, 3) NOT NULL COMMENT 'サービスポイント発生率: 購入ごとのサービスポイントの発生率。
+購入価格にこの値をかけた数が発生ポイント。',
+    NEW_ACCEPTABLE_FLG INTEGER NOT NULL COMMENT '新規受け入れ可能フラグ: このランクへの新規受け入れができるかどうか。',
+    DESCRIPTION VARCHAR(200) NOT NULL,
+    DISPLAY_ORDER INTEGER NOT NULL,
+    PRIMARY KEY (SERVICE_RANK_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='サービスランク: 会員のサービスレベルを表現するランク。
+（ゴールドとかプラチナとか）'
+2025-09-07 14:58:29,693 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table MEMBER_STATUS(
+    MEMBER_STATUS_CODE CHAR(3) NOT NULL COMMENT '会員ステータスコード: 会員ステータスを識別するコード。',
+    MEMBER_STATUS_NAME VARCHAR(50) NOT NULL COMMENT '会員ステータス名称',
+    DESCRIPTION VARCHAR(200) NOT NULL COMMENT '説明: 会員ステータスそれぞれの説明。
+気の利いた説明があるとディベロッパーがとても助かる。',
+    DISPLAY_ORDER INTEGER NOT NULL COMMENT '表示順: UI上のステータスの表示順を示すNO。
+並べるときは、このカラムに対して昇順のソート条件にする。',
+    PRIMARY KEY (MEMBER_STATUS_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='会員ステータス'
+2025-09-07 14:58:29,771 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+create table WITHDRAWAL_REASON(
+    WITHDRAWAL_REASON_CODE CHAR(3) NOT NULL COMMENT '退会理由コード',
+    WITHDRAWAL_REASON_TEXT TEXT NOT NULL COMMENT '退会理由テキスト: 退会理由の内容。テキスト形式なので目いっぱい書けるが、
+そうするとUI側できれいに見せるのが大変でしょうね。',
+    DISPLAY_ORDER INTEGER NOT NULL COMMENT '表示順',
+    PRIMARY KEY (WITHDRAWAL_REASON_CODE),
+    UNIQUE (DISPLAY_ORDER)
+) COMMENT='退会理由: 会員に選ばせる定型的な退会理由のマスタ。'
+2025-09-07 14:58:29,855 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table `MEMBER` add constraint FK_MEMBER_MEMBER_STATUS 
+    foreign key (MEMBER_STATUS_CODE) references MEMBER_STATUS (MEMBER_STATUS_CODE)
+2025-09-07 14:58:30,010 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_ADDRESS add constraint FK_MEMBER_ADDRESS_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:58:30,133 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_ADDRESS add constraint FK_MEMBER_ADDRESS_REGION 
+    foreign key (REGION_ID) references REGION (REGION_ID)
+2025-09-07 14:58:30,263 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_LOGIN add constraint FK_MEMBER_LOGIN_MEMBER_STATUS 
+    foreign key (LOGIN_MEMBER_STATUS_CODE) references MEMBER_STATUS (MEMBER_STATUS_CODE)
+2025-09-07 14:58:30,454 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_LOGIN add constraint FK_MEMBER_LOGIN_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:58:30,632 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SERVICE add constraint FK_MEMBER_SERVICE_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:58:30,728 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SERVICE add constraint FK_MEMBER_SERVICE_SERVICE_RANK_CODE 
+    foreign key (SERVICE_RANK_CODE) references SERVICE_RANK (SERVICE_RANK_CODE)
+2025-09-07 14:58:30,867 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_SECURITY add constraint FK_MEMBER_SECURITY_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:58:30,955 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_WITHDRAWAL add constraint FK_MEMBER_WITHDRAWAL_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:58:31,084 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table MEMBER_WITHDRAWAL add constraint FK_MEMBER_WITHDRAWAL_WITHDRAWAL_REASON 
+    foreign key (WITHDRAWAL_REASON_CODE) references WITHDRAWAL_REASON (WITHDRAWAL_REASON_CODE)
+2025-09-07 14:58:31,206 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE add constraint FK_PURCHASE_MEMBER 
+    foreign key (MEMBER_ID) references `MEMBER` (MEMBER_ID)
+2025-09-07 14:58:31,349 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE add constraint FK_PURCHASE_PRODUCT 
+    foreign key (PRODUCT_ID) references PRODUCT (PRODUCT_ID)
+2025-09-07 14:58:31,490 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PURCHASE_PAYMENT add constraint FK_PURCHASE_PAYMENT_PURCHASE 
+    foreign key (PURCHASE_ID) references PURCHASE (PURCHASE_ID)
+2025-09-07 14:58:31,613 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT add constraint FK_PRODUCT_PRODUCT_CATEGORY 
+    foreign key (PRODUCT_CATEGORY_CODE) references PRODUCT_CATEGORY (PRODUCT_CATEGORY_CODE)
+2025-09-07 14:58:31,743 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT add constraint FK_PRODUCT_PRODUCT_STATUS 
+    foreign key (PRODUCT_STATUS_CODE) references PRODUCT_STATUS (PRODUCT_STATUS_CODE)
+2025-09-07 14:58:31,897 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - 
+alter table PRODUCT_CATEGORY add constraint FK_PRODUCT_CATEGORY_PARENT 
+    foreign key (PARENT_CATEGORY_CODE) references PRODUCT_CATEGORY (PRODUCT_CATEGORY_CODE)
+2025-09-07 14:58:32,015 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_MEMBER_NAME on `MEMBER`(MEMBER_NAME)
+2025-09-07 14:58:32,117 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_FORMALIZED_DATETIME on `MEMBER`(FORMALIZED_DATETIME)
+2025-09-07 14:58:32,262 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_LOGIN_DATETIME on MEMBER_LOGIN(LOGIN_DATETIME)
+2025-09-07 14:58:32,321 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_MEMBER_SERVICE_POINT_COUNT on MEMBER_SERVICE(AKIRAKANI_OKASHII_KARAMU_MEI)
+2025-09-07 14:58:32,420 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PRODUCT_DATETIME on PURCHASE(PRODUCT_ID, PURCHASE_DATETIME)
+2025-09-07 14:58:32,524 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_DATETIME_MEMBER on PURCHASE(PURCHASE_DATETIME, MEMBER_ID)
+2025-09-07 14:58:32,594 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PRICE on PURCHASE(PURCHASE_PRICE)
+2025-09-07 14:58:32,687 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PURCHASE_PAYMENT_DATETIME on PURCHASE_PAYMENT(PAYMENT_DATETIME, PAYMENT_AMOUNT)
+2025-09-07 14:58:32,745 [main] INFO  (DfSqlFileRunnerBase#traceSql():168) - create index IX_PRODUCT_PRODUCT_NAME on PRODUCT(PRODUCT_NAME)
+2025-09-07 14:58:32,801 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=40 failure=0
+2025-09-07 14:58:32,802 [main] INFO  (DfSqlFileFireMan#fire():93) - Create Schema: success=42, failure=0 (in 2 files)
+2025-09-07 14:58:32,802 [main] INFO  (DfCreateSchemaProcess#destroyChangeUserConnection():594) - ...Closing connections to change-users: [system]
+2025-09-07 14:58:32,873 [main] INFO  (DfLoadDataProcess#execute():133) - 
+2025-09-07 14:58:32,916 [main] INFO  (DfLoadDataProcess#execute():134) - * * * * * * * * * * *
+2025-09-07 14:58:32,917 [main] INFO  (DfLoadDataProcess#execute():135) - *                   *
+2025-09-07 14:58:32,917 [main] INFO  (DfLoadDataProcess#execute():136) - * Load Data         *
+2025-09-07 14:58:32,918 [main] INFO  (DfLoadDataProcess#execute():137) - *                   *
+2025-09-07 14:58:32,919 [main] INFO  (DfLoadDataProcess#execute():138) - * * * * * * * * * * *
+2025-09-07 14:58:33,178 [main] INFO  (DfDelimiterDataWriterImpl#writeData():97) - /= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+2025-09-07 14:58:33,209 [main] INFO  (DfDelimiterDataWriterImpl#writeData():98) - writeData(playsql/data/common/tsv/UTF-8/acyclic_01_01-MEMBER_STATUS.tsv)
+2025-09-07 14:58:33,278 [main] INFO  (DfDelimiterDataWriterImpl#writeData():99) - = = = = = = =/
+2025-09-07 14:58:33,282 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:58:33,283 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:58:33,283 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:58:33,387 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - MEMBER_STATUS:{FML, 正式会員, 正式な会員としてサイトサービスが利用可能, 1}
+2025-09-07 14:58:33,547 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - MEMBER_STATUS:{PRV, 仮会員, 入会直後のステータスで一部のサイトサービスが利用可能, 3}
+2025-09-07 14:58:33,559 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - MEMBER_STATUS:{WDL, 退会会員, 退会が確定した会員でサイトサービスはダメ, 2}
+2025-09-07 14:58:33,623 [main] INFO  (DfAbsractDataWriter#noticeLoadedRowSize():1106) -  -> 3 rows are loaded to MEMBER_STATUS
+2025-09-07 14:58:33,628 [main] INFO  (DfDelimiterDataWriterImpl#writeData():97) - /= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+2025-09-07 14:58:33,641 [main] INFO  (DfDelimiterDataWriterImpl#writeData():98) - writeData(playsql/data/common/tsv/UTF-8/acyclic_01_02-PRODUCT_CATEGORY.tsv)
+2025-09-07 14:58:33,642 [main] INFO  (DfDelimiterDataWriterImpl#writeData():99) - = = = = = = =/
+2025-09-07 14:58:33,642 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:58:33,644 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:58:33,676 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:58:33,722 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_CATEGORY:{FOD, 食品, null}
+2025-09-07 14:58:33,729 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_CATEGORY:{MSC, 音楽, null}
+2025-09-07 14:58:33,732 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_CATEGORY:{HEB, ハーブ, FOD}
+2025-09-07 14:58:33,733 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_CATEGORY:{INS, 楽器, MSC}
+2025-09-07 14:58:33,737 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_CATEGORY:{MCD, 音楽CD, MSC}
+2025-09-07 14:58:33,775 [main] INFO  (DfAbsractDataWriter#noticeLoadedRowSize():1106) -  -> 5 rows are loaded to PRODUCT_CATEGORY
+2025-09-07 14:58:33,779 [main] INFO  (DfDelimiterDataWriterImpl#writeData():97) - /= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+2025-09-07 14:58:33,797 [main] INFO  (DfDelimiterDataWriterImpl#writeData():98) - writeData(playsql/data/common/tsv/UTF-8/acyclic_01_03-PRODUCT_STATUS.tsv)
+2025-09-07 14:58:33,831 [main] INFO  (DfDelimiterDataWriterImpl#writeData():99) - = = = = = = =/
+2025-09-07 14:58:33,832 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:58:33,833 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:58:33,833 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:58:33,854 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_STATUS:{ONS, 生産販売可能}
+2025-09-07 14:58:33,883 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_STATUS:{PST, 生産中止}
+2025-09-07 14:58:33,884 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - PRODUCT_STATUS:{SST, 販売中止}
+2025-09-07 14:58:33,958 [main] INFO  (DfAbsractDataWriter#noticeLoadedRowSize():1106) -  -> 3 rows are loaded to PRODUCT_STATUS
+2025-09-07 14:58:33,968 [main] INFO  (DfDelimiterDataWriterImpl#writeData():97) - /= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+2025-09-07 14:58:33,970 [main] INFO  (DfDelimiterDataWriterImpl#writeData():98) - writeData(playsql/data/common/tsv/UTF-8/acyclic_01_04-REGION.tsv)
+2025-09-07 14:58:33,973 [main] INFO  (DfDelimiterDataWriterImpl#writeData():99) - = = = = = = =/
+2025-09-07 14:58:33,985 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:58:33,994 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:58:33,996 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:58:34,030 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - REGION:{1, アメリカ}
+2025-09-07 14:58:34,062 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - REGION:{2, カナダ}
+2025-09-07 14:58:34,063 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - REGION:{3, 中国}
+2025-09-07 14:58:34,064 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - REGION:{4, 千葉}
+2025-09-07 14:58:34,080 [main] INFO  (DfAbsractDataWriter#noticeLoadedRowSize():1106) -  -> 4 rows are loaded to REGION
+2025-09-07 14:58:34,081 [main] INFO  (DfDelimiterDataWriterImpl#writeData():97) - /= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+2025-09-07 14:58:34,082 [main] INFO  (DfDelimiterDataWriterImpl#writeData():98) - writeData(playsql/data/common/tsv/UTF-8/acyclic_01_05-SERVICE_RANK.tsv)
+2025-09-07 14:58:34,083 [main] INFO  (DfDelimiterDataWriterImpl#writeData():99) - = = = = = = =/
+2025-09-07 14:58:34,083 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:58:34,086 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:58:34,086 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:58:34,099 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - SERVICE_RANK:{BRZ, BRONZE, 2.000, 1, bronze rank, 4}
+2025-09-07 14:58:34,104 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - SERVICE_RANK:{GLD, GOLD, 9.200, 1, gold rank, 2}
+2025-09-07 14:58:34,104 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - SERVICE_RANK:{PLS, PLASTIC, 0.100, 0, plastic rank, 5}
+2025-09-07 14:58:34,107 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - SERVICE_RANK:{PLT, PLATINUM, 12.300, 1, platinum rank, 1}
+2025-09-07 14:58:34,109 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - SERVICE_RANK:{SIL, SILVER, 6.740, 1, silver rank, 3}
+2025-09-07 14:58:34,117 [main] INFO  (DfAbsractDataWriter#noticeLoadedRowSize():1106) -  -> 5 rows are loaded to SERVICE_RANK
+2025-09-07 14:58:34,118 [main] INFO  (DfDelimiterDataWriterImpl#writeData():97) - /= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+2025-09-07 14:58:34,119 [main] INFO  (DfDelimiterDataWriterImpl#writeData():98) - writeData(playsql/data/common/tsv/UTF-8/acyclic_01_06-WITHDRAWAL_REASON.tsv)
+2025-09-07 14:58:34,119 [main] INFO  (DfDelimiterDataWriterImpl#writeData():99) - = = = = = = =/
+2025-09-07 14:58:34,119 [main] INFO  (DfTableExtractor#doGetTableList():66) - ...Getting tables:
+2025-09-07 14:58:34,120 [main] INFO  (DfTableExtractor#doGetTableList():67) -   schema = {maihamadb.$$NoNameSchema$$ as main}
+2025-09-07 14:58:34,120 [main] INFO  (DfTableExtractor#doGetTableList():68) -   types  = [TABLE, VIEW]
+2025-09-07 14:58:34,147 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - WITHDRAWAL_REASON:{FRT, フリテンだから, 3}
+2025-09-07 14:58:34,179 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - WITHDRAWAL_REASON:{OTH, その他理由, 4}
+2025-09-07 14:58:34,180 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - WITHDRAWAL_REASON:{PRD, 商品に魅力がないから, 2}
+2025-09-07 14:58:34,184 [main] INFO  (DfAbsractDataWriter#handleLoggingInsert():1090) - WITHDRAWAL_REASON:{SIT, サイトが使いにくいから, 1}
+2025-09-07 14:58:34,195 [main] INFO  (DfAbsractDataWriter#noticeLoadedRowSize():1106) -  -> 4 rows are loaded to WITHDRAWAL_REASON
+2025-09-07 14:58:34,199 [main] INFO  (DfLoadDataProcess#lazyCheckLoadedClassifiaction():387) - ...Checking implicit set of classification
+2025-09-07 14:58:34,225 [main] INFO  (DfTakeFinallyProcess#takeFinally():244) - 
+2025-09-07 14:58:34,240 [main] INFO  (DfTakeFinallyProcess#takeFinally():245) - * * * * * * * **
+2025-09-07 14:58:34,243 [main] INFO  (DfTakeFinallyProcess#takeFinally():246) - *              *
+2025-09-07 14:58:34,245 [main] INFO  (DfTakeFinallyProcess#takeFinally():247) - * Take Finally *
+2025-09-07 14:58:34,246 [main] INFO  (DfTakeFinallyProcess#takeFinally():248) - *              *
+2025-09-07 14:58:34,246 [main] INFO  (DfTakeFinallyProcess#takeFinally():249) - * * * * * * * **
+2025-09-07 14:58:34,283 [main] INFO  (DfSqlFileFireMan#fire():68) - ...Firing: take-finally.sql
+2025-09-07 14:58:34,285 [main] INFO  (DfSqlFileRunnerBase#traceResult():172) -  -> success=0 failure=0
+2025-09-07 14:58:34,286 [main] INFO  (DfSqlFileFireMan#fire():93) - Take Finally: success=0, failure=0 (in 1 files)
+2025-09-07 14:58:34,289 [main] INFO  (DfDataSourceHandler#destroy():120) - ...closeReally()
+2025-09-07 14:58:34,296 [main] INFO  (DfDBFluteTaskUtil#logFinalMessage():139) - 
+_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+[Final Message]: 00m12s354ms
+
+  DBFLUTE_CLIENT: {maihamadb}
+    database  = mysql (MySQL 8.0.43)
+    language  = java
+    container = lasta_di
+    package   = org.docksidestage.handson.dbflute
+
+  DBFLUTE_ENVIRONMENT_TYPE: {}
+    driver = com.mysql.jdbc.Driver
+    url    = jdbc:mysql://localhost:43376/maihamadb?allowPublicKeyRetrieval=true&sslMode=DISABLED
+    schema = {maihamadb.$$NoNameSchema$$ as main}
+    user   = maihamadb
+    props  = {password=, user=root}
+    additionalSchema = 
+    repsEnvType      = ut
+    refreshProject   = $$AutoDetect$$
+
+ Create Schema: success=42, failure=0 (in 2 files) - 00m07s236ms
+  (Initialize Schema) - 00m02s616ms
+  (Create Schema) - 00m04s604ms
+  o replace-schema-00-system.sql
+  o replace-schema-10-basic.sql
+
+ Load Data: common:{tsv=6} - 00m01s300ms
+  <common>
+  o acyclic_01_01-MEMBER_STATUS.tsv
+  o acyclic_01_02-PRODUCT_CATEGORY.tsv
+  o acyclic_01_03-PRODUCT_STATUS.tsv
+  o acyclic_01_04-REGION.tsv
+  o acyclic_01_05-SERVICE_RANK.tsv
+  o acyclic_01_06-WITHDRAWAL_REASON.tsv
+
+ Take Finally: success=0, failure=0 (in 1 files) - 00m00s063ms
+  o take-finally.sql
+_/_/_/_/_/_/_/_/_/_/ {ReplaceSchema}

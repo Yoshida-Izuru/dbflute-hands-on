@@ -1,0 +1,1685 @@
+{
+    "_arrow": {
+      "prefix": "_arrow",
+      "body": [
+        "-> $0"
+      ],
+      "description": "Java8: Lambda Arrow [context: java]"
+    },
+    "_bili": {
+      "prefix": "_bili",
+      "body": [
+        "($1, $2) -> $0"
+      ],
+      "description": "Java8: Lambda BiParameter as Inline [context: java]"
+    },
+    "_bill": {
+      "prefix": "_bill",
+      "body": [
+        "($1, $2) -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "Java8: Lambda BiParameter as Linefeed [context: java]"
+    },
+    "_clogger": {
+      "prefix": "_clogger",
+      "body": [
+        "$1private static final Log",
+        "\tLOG = LogFactory.getLog($2.class);"
+      ],
+      "description": "Commons Logging Logger [context: java-members]"
+    },
+    "_coaaa": {
+      "prefix": "_coaaa",
+      "body": [
+        "// ## Arrange ##",
+        "    $0",
+        "",
+        "    // ## Act ##",
+        "",
+        "    // ## Assert ##"
+      ],
+      "description": "comment Arrange/Act/Assert [context: java]"
+    },
+    "_cofornow": {
+      "prefix": "_cofornow",
+      "body": [
+        "    // #for_now $1 $0 ($2)"
+      ],
+      "description": "#for_now comment [context: java]"
+    },
+    "_cohope": {
+      "prefix": "_cohope",
+      "body": [
+        "    // #hope $1 $0 ($2)"
+      ],
+      "description": "#hope comment [context: java]"
+    },
+    "_coneedsfix": {
+      "prefix": "_coneedsfix",
+      "body": [
+        "    // #needs_fix $1 $0 ($2)"
+      ],
+      "description": "#needs_fix comment [context: java]"
+    },
+    "_cothinking": {
+      "prefix": "_cothinking",
+      "body": [
+        "    // #thinking $1 $0 ($2)"
+      ],
+      "description": "#thinking comment [context: java]"
+    },
+    "_foreach": {
+      "prefix": "_foreach",
+      "body": [
+        "$1.forEach($2 -> {",
+        "    $0",
+        "});"
+      ],
+      "description": "Java8: forEach() [context: java]"
+    },
+    "_kvli": {
+      "prefix": "_kvli",
+      "body": [
+        "(key, value) -> $0"
+      ],
+      "description": "Java8: Lambda KeyValue as Inline [context: java]"
+    },
+    "_kvll": {
+      "prefix": "_kvll",
+      "body": [
+        "(key, value) -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "Java8: Lambda KeyValue as Linefeed [context: java]"
+    },
+    "_docnotnull": {
+      "prefix": "_docnotnull",
+      "body": [
+        "(NotNull)"
+      ],
+      "description": "JavaDoc: (NotNull) [context: javadoc]"
+    },
+    "_docnullallowed": {
+      "prefix": "_docnullallowed",
+      "body": [
+        "(NullAllowed: $1)"
+      ],
+      "description": "JavaDoc: (NullAllowed: ...) [context: javadoc]"
+    },
+    "_exmeb": {
+      "prefix": "_exmeb",
+      "body": [
+        "$1final ExceptionMessageBuilder br = new ExceptionMessageBuilder();",
+        "br.addNotice(\"$2\");",
+        "br.addItem(\"$3\");",
+        "br.addElement(\"$4\");",
+        "final String msg = br.buildExceptionMessage();",
+        "throw new IllegalStateException(msg, e);"
+      ],
+      "description": "DBFlute: ExceptionMessageBuilder [context: java]"
+    },
+    "_ladany": {
+      "prefix": "_ladany",
+      "body": [
+        "$1@Resource",
+        "private $2 anything;"
+      ],
+      "description": "LastaFlute: DI for Anything [context: java-members]"
+    },
+    "_ladasync": {
+      "prefix": "_ladasync",
+      "body": [
+        "$1@Resource",
+        "private AsyncManager asyncManager;"
+      ],
+      "description": "LastaFlute: DI for AsyncManager [context: java-members]"
+    },
+    "_ladconfig": {
+      "prefix": "_ladconfig",
+      "body": [
+        "$1@Resource",
+        "private $2Config config;"
+      ],
+      "description": "LastaFlute: DI for Application Config [context: java-members]"
+    },
+    "_ladcookie": {
+      "prefix": "_ladcookie",
+      "body": [
+        "$1@Resource",
+        "private CookieManager cookieManager;"
+      ],
+      "description": "LastaFlute: DI for CookieManager [context: java-members]"
+    },
+    "_ladjob": {
+      "prefix": "_ladjob",
+      "body": [
+        "$1@Resource",
+        "private JobManager jobManager;"
+      ],
+      "description": "LastaFlute: DI for JobManager [context: java-members]"
+    },
+    "_ladjson": {
+      "prefix": "_ladjson",
+      "body": [
+        "$1@Resource",
+        "private JsonManager jsonManager;"
+      ],
+      "description": "LastaFlute: DI for JsonManager [context: java-members]"
+    },
+    "_ladmessage": {
+      "prefix": "_ladmessage",
+      "body": [
+        "$1@Resource",
+        "private MessageManager messageManager;"
+      ],
+      "description": "LastaFlute: DI for MessageManager [context: java-members]"
+    },
+    "_ladpostbox": {
+      "prefix": "_ladpostbox",
+      "body": [
+        "$1@Resource",
+        "private Postbox postbox;"
+      ],
+      "description": "LastaFlute: DI for Postbox [context: java-members]"
+    },
+    "_ladprimcipher": {
+      "prefix": "_ladprimcipher",
+      "body": [
+        "$1@Resource",
+        "private PrimaryCipher primaryCipher;"
+      ],
+      "description": "LastaFlute: DI for PrimaryCipher [context: java-members]"
+    },
+    "_ladrequest": {
+      "prefix": "_ladrequest",
+      "body": [
+        "$1@Resource",
+        "private RequestManager requestManager;"
+      ],
+      "description": "LastaFlute: DI for RequestManager [context: java-members]"
+    },
+    "_ladresponse": {
+      "prefix": "_ladresponse",
+      "body": [
+        "$1@Resource",
+        "private ResponseManager responseManager;"
+      ],
+      "description": "LastaFlute: DI for ResponseManager [context: java-members]"
+    },
+    "_ladsession": {
+      "prefix": "_ladsession",
+      "body": [
+        "$1@Resource",
+        "private SessionManager sessionManager;"
+      ],
+      "description": "LastaFlute: DI for SessionManager [context: java-members]"
+    },
+    "_ladtemplate": {
+      "prefix": "_ladtemplate",
+      "body": [
+        "$1@Resource",
+        "private TemplateManager templateManager;"
+      ],
+      "description": "LastaFlute: DI for TemplateManager [context: java-members]"
+    },
+    "_ladtime": {
+      "prefix": "_ladtime",
+      "body": [
+        "$1@Resource",
+        "private TimeManager timeManager;"
+      ],
+      "description": "LastaFlute: DI for TimeManager [context: java-members]"
+    },
+    "_ladtransaction": {
+      "prefix": "_ladtransaction",
+      "body": [
+        "$1@Resource",
+        "private TransactionStage transactionStage;"
+      ],
+      "description": "LastaFlute: DI for TransactionStage [context: java-members]"
+    },
+    "_laexhtml": {
+      "prefix": "_laexhtml",
+      "body": [
+        "$1@Execute",
+        "public HtmlResponse $2(Integer $3Id, $4Form form) {",
+        "    return asHtml(path_$5);",
+        "}"
+      ],
+      "description": "LastaFlute: Execute Method as HTML response with ID and Form [context: java-members]"
+    },
+    "_laexjson": {
+      "prefix": "_laexjson",
+      "body": [
+        "$1@Execute",
+        "public JsonResponse<$2> $3(Integer $4Id, $5Body body) {",
+        "    return asJson(result);",
+        "}"
+      ],
+      "description": "LastaFlute: Execute Method as JSON response with ID and Body [context: java-members]"
+    },
+    "_laprop": {
+      "prefix": "_laprop",
+      "body": [
+        "$1/** $2 e.g. $3 */",
+        "@Required",
+        "public $4 $5;"
+      ],
+      "description": "LastaFlute: Public Property simply [context: java-members]"
+    },
+    "_lapvalidclass": {
+      "prefix": "_lapvalidclass",
+      "body": [
+        "$1/** $2 */",
+        "@Required",
+        "@Valid",
+        "public $3Part $4;",
+        "",
+        "/**",
+        " * @author $5",
+        " */",
+        "public static class $3Part {",
+        "",
+        "    /** $6 e.g. $7 */",
+        "    @Required",
+        "    public $8 $9;",
+        "}"
+      ],
+      "description": "LastaFlute: Public Property as Valid Class [context: java-members]"
+    },
+    "_lapvalidlist": {
+      "prefix": "_lapvalidlist",
+      "body": [
+        "$1/** $2 */",
+        "@NotNull",
+        "@Valid",
+        "public List<$3Part> $4;",
+        "",
+        "/**",
+        " * @author $5",
+        " */",
+        "public static class $3Part {",
+        "",
+        "    /** $6 e.g. $7 */",
+        "    @Required",
+        "    public $8 $9;",
+        "}"
+      ],
+      "description": "LastaFlute: Public Property as Valid List [context: java-members]"
+    },
+    "_latostring": {
+      "prefix": "_latostring",
+      "body": [
+        "$1@Override",
+        "public String toString() {",
+        "    return Lato.string(this);",
+        "}"
+      ],
+      "description": "LastaFlute: toString() with Lato [context: java-members]"
+    },
+    "_lavclienterr": {
+      "prefix": "_lavclienterr",
+      "body": [
+        "$1groups = ClientError.class"
+      ],
+      "description": "LastaFlute: Validator groups=ClientError.class [context: java]"
+    },
+    "_lavmessages": {
+      "prefix": "_lavmessages",
+      "body": [
+        "messages -> {}"
+      ],
+      "description": "LastaFlute: Validator for moreValidationLambda [context: java]"
+    },
+    "_lavmorevalidate": {
+      "prefix": "_lavmorevalidate",
+      "body": [
+        "moreValidate($1, messages)"
+      ],
+      "description": "LastaFlute: Validator moreValidate(form|body, messages) [context: java]"
+    },
+    "_lavreterrorhtml": {
+      "prefix": "_lavreterrorhtml",
+      "body": [
+        "() -> {",
+        "    return asHtml($1);",
+        "}"
+      ],
+      "description": "LastaFlute: Validator for validationErrorLambda [context: java]"
+    },
+    "_li": {
+      "prefix": "_li",
+      "body": [
+        "$1 -> $1.$2"
+      ],
+      "description": "Java8: Lambda Arrow as Inline [context: java]"
+    },
+    "_ll": {
+      "prefix": "_ll",
+      "body": [
+        "$1 -> {",
+        "    $1.$2",
+        "}"
+      ],
+      "description": "Java8: Lambda Arrow with Linefeed [context: java]"
+    },
+    "_logger": {
+      "prefix": "_logger",
+      "body": [
+        "$1private static final Logger",
+        "\tlogger = LoggerFactory.getLogger($2.class);"
+      ],
+      "description": "Slf4j Logger [context: java-members]"
+    },
+    "_order": {
+      "prefix": "_order",
+      "body": [
+        ".addOrderBy_$1"
+      ],
+      "description": "DBFlute: .addOrderBy_... [context: java]"
+    },
+    "_prifin": {
+      "prefix": "_prifin",
+      "body": [
+        "private final $1 $2;"
+      ],
+      "description": "Java: private final String sea; [context: java-members]"
+    },
+    "_profin": {
+      "prefix": "_profin",
+      "body": [
+        "protected final $1 $2;"
+      ],
+      "description": "Java: protected final String sea; [context: java-members]"
+    },
+    "_pubfin": {
+      "prefix": "_pubfin",
+      "body": [
+        "public final $1 $2;"
+      ],
+      "description": "Java: public final String sea; [context: java-members]"
+    },
+    "_pubstacla": {
+      "prefix": "_pubstacla",
+      "body": [
+        "public static class $1 {",
+        "",
+        "    $0",
+        "}"
+      ],
+      "description": "Java: public static class Sea { ... [context: java-members]"
+    },
+    "_pubstafin": {
+      "prefix": "_pubstafin",
+      "body": [
+        "public static final $1 $2 = $3;"
+      ],
+      "description": "Java: public static final SEA = ... [context: java-members]"
+    },
+    "_query": {
+      "prefix": "_query",
+      "body": [
+        "$1.query()"
+      ],
+      "description": "DBFlute: cb.query() [context: java]"
+    },
+    "_reardate": {
+      "prefix": "_reardate",
+      "body": [
+        "// $0($1)"
+      ],
+      "description": "(yyyy/MM/dd) [context: java]"
+    },
+    "_rearuser": {
+      "prefix": "_rearuser",
+      "body": [
+        "// $0by $1"
+      ],
+      "description": "by user [context: java]"
+    },
+    "_scolist": {
+      "prefix": "_scolist",
+      "body": [
+        "$1.collect(Collectors.toList())"
+      ],
+      "description": "Java8: collect toList() [context: java]"
+    },
+    "_scomap": {
+      "prefix": "_scomap",
+      "body": [
+        "$1.collect(Collectors.toMap(bean -> bean.get$2, bean -> bean))"
+      ],
+      "description": "Java8: collect toMap() [context: java]"
+    },
+    "_specify": {
+      "prefix": "_specify",
+      "body": [
+        "$1.specify()"
+      ],
+      "description": "DBFlute: cb.specify() [context: java]"
+    },
+    "_taacce": {
+      "prefix": "_taacce",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                            Accessor",
+        "    //                                                                            ========"
+      ],
+      "description": "TagComment: Accessor [context: java]"
+    },
+    "_taassl": {
+      "prefix": "_taassl",
+      "body": [
+        "\t// ===================================================================================",
+        "    //                                                                        Assist Logic",
+        "    //                                                                        ============"
+      ],
+      "description": "TagComment: Assist Logic [context: java]"
+    },
+    "_taattr": {
+      "prefix": "_taattr",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                           Attribute",
+        "    //                                                                           ========="
+      ],
+      "description": "TagComment: Attribute [context: java]"
+    },
+    "_tabaov": {
+      "prefix": "_tabaov",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                      Basic Override",
+        "    //                                                                      =============="
+      ],
+      "description": "TagComment: Basic Override [context: java]"
+    },
+    "_tacallb": {
+      "prefix": "_tacallb",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                            Callback",
+        "    //                                                                            ========"
+      ],
+      "description": "TagComment: Callback [context: java]"
+    },
+    "_taconst": {
+      "prefix": "_taconst",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                         Constructor",
+        "    //                                                                         ==========="
+      ],
+      "description": "TagComment: Constructor [context: java]"
+    },
+    "_tadef": {
+      "prefix": "_tadef",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                          Definition",
+        "    //                                                                          =========="
+      ],
+      "description": "TagComment: Definition [context: java]"
+    },
+    "_tadicom": {
+      "prefix": "_tadicom",
+      "body": [
+        "    // -----------------------------------------------------",
+        "    //                                          DI Component",
+        "    //                                          ------------"
+      ],
+      "description": "Nest tag comment for DI components [context: java]"
+    },
+    "_tadisp": {
+      "prefix": "_tadisp",
+      "body": [
+        "    // -----------------------------------------------------",
+        "    //                                          Display Data",
+        "    //                                          ------------"
+      ],
+      "description": "Nest tag comment for display data of Action [context: java]"
+    },
+    "_taexec": {
+      "prefix": "_taexec",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                             Execute",
+        "    //                                                                             ======="
+      ],
+      "description": "Execute Methods of Action [context: java]"
+    },
+    "_tahelp": {
+      "prefix": "_tahelp",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                          Xxx Helper",
+        "    //                                                                          =========="
+      ],
+      "description": "TagComment: Xxx Helper [context: java]"
+    },
+    "_tahook": {
+      "prefix": "_tahook",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                               Hook",
+        "    //                                                                              ======"
+      ],
+      "description": "TagComment: Hook [context: java]"
+    },
+    "_tainit": {
+      "prefix": "_tainit",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                          Initialize",
+        "    //                                                                          =========="
+      ],
+      "description": "TagComment: Initialize [context: java]"
+    },
+    "_tamapp": {
+      "prefix": "_tamapp",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                             Mapping",
+        "    //                                                                             ======="
+      ],
+      "description": "TagComment: Mapping [context: java]"
+    },
+    "_tanest": {
+      "prefix": "_tanest",
+      "body": [
+        "    // -----------------------------------------------------",
+        "    //                                                XxxYyy",
+        "    //                                                ------"
+      ],
+      "description": "TagComment: Nested Comment [context: java]"
+    },
+    "_taover": {
+      "prefix": "_taover",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                        Xxx Override",
+        "    //                                                                        ============"
+      ],
+      "description": "TagComment: Xxx Override [context: java]"
+    },
+    "_tareqmp": {
+      "prefix": "_tareqmp",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                     Request Mapping",
+        "    //                                                                     ==============="
+      ],
+      "description": "TagComment: Request Mapping [context: java]"
+    },
+    "_taselect": {
+      "prefix": "_taselect",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                              Select",
+        "    //                                                                              ======"
+      ],
+      "description": "TagComment: Select [context: java]"
+    },
+    "_tasmhp": {
+      "prefix": "_tasmhp",
+      "body": [
+        "\t// ===================================================================================",
+        "    //                                                                        Small Helper",
+        "    //                                                                        ============"
+      ],
+      "description": "TagComment: Small Helper [context: java]"
+    },
+    "_taupdate": {
+      "prefix": "_taupdate",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                              Update",
+        "    //                                                                              ======"
+      ],
+      "description": "TagComment: Update [context: java]"
+    },
+    "_tavalid": {
+      "prefix": "_tavalid",
+      "body": [
+        "    // ===================================================================================",
+        "    //                                                                          Validation",
+        "    //                                                                          =========="
+      ],
+      "description": "Validation methods for Action [context: java]"
+    },
+    "_test": {
+      "prefix": "_test",
+      "body": [
+        "public void test_$1() {",
+        "    // ## Arrange ##",
+        "    $0",
+        "",
+        "    // ## Act ##",
+        "",
+        "    // ## Assert ##",
+        "}"
+      ],
+      "description": "Unit Test for UTFlute [context: java]"
+    },
+    "_todo": {
+      "prefix": "_todo",
+      "body": [
+        "    // TODO $1 $0 ($2)"
+      ],
+      "description": "TODO comment [context: java]"
+    },
+    "_trev": {
+      "prefix": "_trev",
+      "body": [
+        "    // TODO $1 $2 by $3 ($4)"
+      ],
+      "description": "TODO review comment [context: java]"
+    },
+    "_tharg": {
+      "prefix": "_tharg",
+      "body": [
+        "throw new IllegalArgumentException(\"The argument '$1' should not be null.\");"
+      ],
+      "description": "throw new IllegalArgumentException(...) [context: java-statements]"
+    },
+    "_thstate": {
+      "prefix": "_thstate",
+      "body": [
+        "throw new IllegalStateException(\"$1\", $2);"
+      ],
+      "description": "throw new IllegalStateException(...) [context: java-statements]"
+    },
+    "andCBLambda": {
+      "prefix": "andCBLambda",
+      "body": [
+        "andCB -> {",
+        "    andCB.query().set$1",
+        "}"
+      ],
+      "description": "DBFlute: Trick for OrScopeQueryAndPart [context: java]"
+    },
+    "bodyLambda": {
+      "prefix": "bodyLambda",
+      "body": [
+        "body -> {",
+        "    body.$1",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for JSON Body [context: java]"
+    },
+    "causeLambda": {
+      "prefix": "causeLambda",
+      "body": [
+        "cause -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for Exception cause [context: java]"
+    },
+    "cbLambda": {
+      "prefix": "cbLambda",
+      "body": [
+        "cb -> {",
+        "    cb.$1",
+        "}"
+      ],
+      "description": "DBFlute: Trick for ConditionBean [context: java]"
+    },
+    "colCBLambda": {
+      "prefix": "colCBLambda",
+      "body": [
+        "colCB -> colCB.specify().column$1"
+      ],
+      "description": "DBFlute: Trick for SpecifyColumn [context: java]"
+    },
+    "confLambda": {
+      "prefix": "confLambda",
+      "body": [
+        "conf -> conf.$1"
+      ],
+      "description": "DBFlute: Trick for Configuration [context: java]"
+    },
+    "dataLambda": {
+      "prefix": "dataLambda",
+      "body": [
+        "data -> {",
+        "    data.$1",
+        "}"
+      ],
+      "description": "DBFlute Trick for data [context: java]"
+    },
+    "derivedCBLambda": {
+      "prefix": "derivedCBLambda",
+      "body": [
+        "$1CB -> {",
+        "    $1CB.specify().column$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for DerivedReferrer [context: java]"
+    },
+    "entityLambda": {
+      "prefix": "entityLambda",
+      "body": [
+        "$1 -> {",
+        "    $1.$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for Entity [context: java]"
+    },
+    "entityListLambda": {
+      "prefix": "entityListLambda",
+      "body": [
+        "$1List -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for Entity List [context: java]"
+    },
+    "errorResponseLambda": {
+      "prefix": "errorResponseLambda",
+      "body": [
+        "() -> {",
+        "    return asHtml(path_$1);",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for general Error Response [context: java]"
+    },
+    "formLambda": {
+      "prefix": "formLambda",
+      "body": [
+        "form -> {",
+        "    form.$1",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Form [context: java]"
+    },
+    "loaderLambda": {
+      "prefix": "loaderLambda",
+      "body": [
+        "$1Loader -> {",
+        "    $1Loader.load$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for ReferrerLoader [context: java]"
+    },
+    "manyArgLambda": {
+      "prefix": "manyArgLambda",
+      "body": [
+        "($1, $2) -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for many arguments [context: java]"
+    },
+    "messagesLambda": {
+      "prefix": "messagesLambda",
+      "body": [
+        "messages -> messages.$1"
+      ],
+      "description": "LastaFlute: Trick for messages [context: java]"
+    },
+    "moreValidationLambda": {
+      "prefix": "moreValidationLambda",
+      "body": [
+        "messages -> {}"
+      ],
+      "description": "LastaFlute: Trick for more validation [context: java]"
+    },
+    "noArg1Lambda": {
+      "prefix": "noArg1Lambda",
+      "body": [
+        "() -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for no-argument1 [context: java]"
+    },
+    "noArg2Lambda": {
+      "prefix": "noArg2Lambda",
+      "body": [
+        "() -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for no-argument2 [context: java]"
+    },
+    "noArgInLambda": {
+      "prefix": "noArgInLambda",
+      "body": [
+        "() -> $0"
+      ],
+      "description": "DBFlute: Trick for no-argument as Inline [context: java]"
+    },
+    "noArgLambda": {
+      "prefix": "noArgLambda",
+      "body": [
+        "() -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for no-argument [context: java]"
+    },
+    "oneArg1Lambda": {
+      "prefix": "oneArg1Lambda",
+      "body": [
+        "$1 -> {",
+        "    $1.$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for one argument1 [context: java]"
+    },
+    "oneArg2Lambda": {
+      "prefix": "oneArg2Lambda",
+      "body": [
+        "$1 -> {",
+        "    $1.$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for one argument2 [context: java]"
+    },
+    "oneArgInLambda": {
+      "prefix": "oneArgInLambda",
+      "body": [
+        "$1 -> $1.$2"
+      ],
+      "description": "DBFlute: Trick for one argument as Inline [context: java]"
+    },
+    "oneArgLambda": {
+      "prefix": "oneArgLambda",
+      "body": [
+        "$1 -> {",
+        "    $1.$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for one argument [context: java]"
+    },
+    "opLambda": {
+      "prefix": "opLambda",
+      "body": [
+        "op -> op.$1"
+      ],
+      "description": "DBFlute: Trick for ConditionOption [context: java]"
+    },
+    "orCBLambda": {
+      "prefix": "orCBLambda",
+      "body": [
+        "orCB -> {",
+        "    orCB.query().set$1",
+        "}"
+      ],
+      "description": "DBFlute: Trick for OrScopeQuery [context: java]"
+    },
+    "paramLambda": {
+      "prefix": "paramLambda",
+      "body": [
+        "param -> {",
+        "    param.$1",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Param [context: java]"
+    },
+    "postcardLambda": {
+      "prefix": "postcardLambda",
+      "body": [
+        "postcard -> {",
+        "    postcard.setFrom($1, $2);",
+        "    postcard.addTo($3);",
+        "    postcard.$4",
+        "    postcard.writeAuthor(this);",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Mail Postcard [context: java]"
+    },
+    "refCBLambda": {
+      "prefix": "refCBLambda",
+      "body": [
+        "$1CB -> {",
+        "    $1CB.query().addOrderBy_$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for Referrer [context: java]"
+    },
+    "requestLambda": {
+      "prefix": "requestLambda",
+      "body": [
+        "request -> {",
+        "    request.$1",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Request [context: java]"
+    },
+    "responseLambda": {
+      "prefix": "responseLambda",
+      "body": [
+        "response -> {",
+        "    response.$1",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Response [context: java]"
+    },
+    "resourceLambda": {
+      "prefix": "resourceLambda",
+      "body": [
+        "resource -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for resource [context: java]"
+    },
+    "resultLambda": {
+      "prefix": "resultLambda",
+      "body": [
+        "result -> {",
+        "    result.$1",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Result [context: java]"
+    },
+    "ruleLambda": {
+      "prefix": "ruleLambda",
+      "body": [
+        "rule -> {",
+        "    rule.$1",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Rule [context: java]"
+    },
+    "runnerLambda": {
+      "prefix": "runnerLambda",
+      "body": [
+        "runner -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "DBFlute: Trick for Runner [context: java]"
+    },
+    "runtimeLambda": {
+      "prefix": "runtimeLambda",
+      "body": [
+        "runtime -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Runtime [context: java]"
+    },
+    "scalarCBLambda": {
+      "prefix": "scalarCBLambda",
+      "body": [
+        "$1CB -> {",
+        "    $1CB.specify().column$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for ScalarCondition [context: java]"
+    },
+    "subCBLambda": {
+      "prefix": "subCBLambda",
+      "body": [
+        "$1CB -> {",
+        "    $1CB.query().set$2",
+        "}"
+      ],
+      "description": "DBFlute: Trick for SubQuery [context: java]"
+    },
+    "txLambda": {
+      "prefix": "txLambda",
+      "body": [
+        "tx -> {",
+        "    $0",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Transaction Stage [context: java]"
+    },
+    "unionCBLambda": {
+      "prefix": "unionCBLambda",
+      "body": [
+        "unionCB -> {",
+        "    unionCB.query().set$1",
+        "}"
+      ],
+      "description": "DBFlute: Trick for Union [context: java]"
+    },
+    "validationErrorLambda": {
+      "prefix": "validationErrorLambda",
+      "body": [
+        "() -> {",
+        "    return asHtml(path_$1);",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Validation Error [context: java]"
+    },
+    "validationMessagesLambda": {
+      "prefix": "validationMessagesLambda",
+      "body": [
+        "messages -> messages.add$1"
+      ],
+      "description": "LastaFlute: Trick for Validation Messages [context: java]"
+    },
+    "writtenStreamLambda": {
+      "prefix": "writtenStreamLambda",
+      "body": [
+        "$1out -> {",
+        "    try (InputStream ins = $2) {",
+        "        out.write(ins);",
+        "    }",
+        "}"
+      ],
+      "description": "LastaFlute: Trick for Writtern Stream [context: java]"
+    },
+    "@author": {
+      "prefix": "@author",
+      "body": [
+        "@author $1"
+      ],
+      "description": "author name [context: javadoc]"
+    },
+    "<b>": {
+      "prefix": "<b>",
+      "body": [
+        "<b>$1${}</b>$0"
+      ],
+      "description": "<b></b> [context: javadoc]"
+    },
+    "<code>": {
+      "prefix": "<code>",
+      "body": [
+        "<code>$1${}</code>$0"
+      ],
+      "description": "<code></code> [context: javadoc]"
+    },
+    "<i>": {
+      "prefix": "<i>",
+      "body": [
+        "<i>$1${}</i>$0"
+      ],
+      "description": "<i></i> [context: javadoc]"
+    },
+    "<pre>": {
+      "prefix": "<pre>",
+      "body": [
+        "<pre>$1${}</pre>$0"
+      ],
+      "description": "<pre></pre> [context: javadoc]"
+    },
+    "A": {
+      "prefix": "A",
+      "body": [
+        "@$1",
+        "public void $2() throws Exception {",
+        "$0 ",
+        "}"
+      ],
+      "description": "Insert @After method [context: java-members]"
+    },
+    "AC": {
+      "prefix": "AC",
+      "body": [
+        "@$1",
+        "public static void $2() throws Exception {",
+        "$0 ",
+        "}"
+      ],
+      "description": "Insert @AfterClass method (Quick JUnit) [context: java-members]"
+    },
+    "arrayadd": {
+      "prefix": "arrayadd",
+      "body": [
+        "$1[] $2 = new $1[$3.length + 1];",
+        "System.arraycopy($3, 0, $4, 0, $3.length);",
+        "$4[$3.length]= $5;"
+      ],
+      "description": "add an element to an array [context: java-statements]"
+    },
+    "arraymerge": {
+      "prefix": "arraymerge",
+      "body": [
+        "$1[] $2 = new $1[$3.length + $4.length];",
+        "System.arraycopy($5, 0, $6, 0, $5.length);",
+        "System.arraycopy($4, 0, $6, $5.length, $4.length);"
+      ],
+      "description": "merge two arrays into one [context: java-statements]"
+    },
+    "AT": {
+      "prefix": "AT",
+      "body": [
+        "$1assertThat($2$0,$3is($4));"
+      ],
+      "description": "Insert assertThat method (Quick JUnit) [context: java-statements]"
+    },
+    "B": {
+      "prefix": "B",
+      "body": [
+        "@$1",
+        "public void $2() throws Exception {",
+        "$0 ",
+        "}"
+      ],
+      "description": "Insert @Before method (Quick JUnit) [context: java-members]"
+    },
+    "BC": {
+      "prefix": "BC",
+      "body": [
+        "@$1",
+        "public static void $2() throws Exception {",
+        "$0 ",
+        "}"
+      ],
+      "description": "Insert @BeforeClass method (Quick JUnit) [context: java-members]"
+    },
+    "cast": {
+      "prefix": "cast",
+      "body": [
+        "$1 $2 = ($1) $3;"
+      ],
+      "description": "dynamic cast [context: java-statements]"
+    },
+    "catch": {
+      "prefix": "catch",
+      "body": [
+        "catch ($1 $2) {",
+        "\t$0// $3: handle exception",
+        "}"
+      ],
+      "description": "catch block [context: java-statements]"
+    },
+    "do": {
+      "prefix": "do",
+      "body": [
+        "do {",
+        "\t$1$0",
+        "} while ($2);"
+      ],
+      "description": "do while statement [context: java-statements]"
+    },
+    "else": {
+      "prefix": "else",
+      "body": [
+        "else {",
+        "\t$0",
+        "}"
+      ],
+      "description": "else block [context: java-statements]"
+    },
+    "elseif": {
+      "prefix": "elseif",
+      "body": [
+        "else if ($1) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "else if block [context: java-statements]"
+    },
+    "fall-through": {
+      "prefix": "fall-through",
+      "body": [
+        "//$$FALL-THROUGH$$"
+      ],
+      "description": "$FALL-THROUGH$ marker [context: java-statements]"
+    },
+    "false": {
+      "prefix": "false",
+      "body": [
+        "<code>false</code>"
+      ],
+      "description": "<code>false</code> [context: javadoc]"
+    },
+    "finally": {
+      "prefix": "finally",
+      "body": [
+        "finally {",
+        "\t$0",
+        "}"
+      ],
+      "description": "finally block [context: java-statements]"
+    },
+    "for": {
+      "prefix": "for",
+      "body": [
+        "for (int $1 = 0; $1 < $2.length; $1++) {",
+        "\t$3$0",
+        "}"
+      ],
+      "description": "use index on array [context: java-statements]"
+    },
+    "for_2": {
+      "prefix": "for",
+      "body": [
+        "for (int $1 = 0; $1 < $2.length; $1++) {",
+        "\t$3 $4 = $2[$1];",
+        "\t$0",
+        "}"
+      ],
+      "description": "use index on array with temporary variable [context: java-statements]"
+    },
+    "for_3": {
+      "prefix": "for",
+      "body": [
+        "for ($1 $2 = $3.iterator(); $2.hasNext(); ) {",
+        "\t$4 $5 = ($6) $2.next();",
+        "\t$0",
+        "}"
+      ],
+      "description": "iterate over collection [context: java-statements]"
+    },
+    "foreach": {
+      "prefix": "foreach",
+      "body": [
+        "for ($1 $2 : $3) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "iterate over an array or Iterable [context: java-statements]"
+    },
+    "if": {
+      "prefix": "if",
+      "body": [
+        "if ($1) {",
+        "\t$2$0",
+        "}"
+      ],
+      "description": "if statement [context: java-statements]"
+    },
+    "ifelse": {
+      "prefix": "ifelse",
+      "body": [
+        "if ($1) {",
+        "\t$0",
+        "} else {",
+        "\t",
+        "}"
+      ],
+      "description": "if else statement [context: java-statements]"
+    },
+    "ifNotNull": {
+      "prefix": "ifNotNull",
+      "body": [
+        "if ($1 != null) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "if statement checking for not null [context: java-statements]"
+    },
+    "ifNull": {
+      "prefix": "ifNull",
+      "body": [
+        "if ($1 == null) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "if statement checking for null [context: java-statements]"
+    },
+    "instanceof": {
+      "prefix": "instanceof",
+      "body": [
+        "if ($1 instanceof $2) {",
+        "\t$2 $3 = ($2)$4;",
+        "\t$0",
+        "}"
+      ],
+      "description": "dynamic type test and cast [context: java-statements]"
+    },
+    "lazy": {
+      "prefix": "lazy",
+      "body": [
+        "if ($1 == null) {",
+        "\t$2 = new $3($4);",
+        "\t$0",
+        "}",
+        "",
+        "return $2;"
+      ],
+      "description": "lazy creation [context: java-statements]"
+    },
+    "lock": {
+      "prefix": "lock",
+      "body": [
+        "$1.lock();",
+        "try {",
+        "\t$2$0",
+        "} finally {",
+        "\t$3.unlock();",
+        "}"
+      ],
+      "description": "explicit lock acquisition [context: java-statements]"
+    },
+    "main": {
+      "prefix": "main",
+      "body": [
+        "public static void main(String[] args) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "main method [context: java-members]"
+    },
+    "new": {
+      "prefix": "new",
+      "body": [
+        "$1 $2 = new $1(${});"
+      ],
+      "description": "create new object [context: java]"
+    },
+    "new_class": {
+      "prefix": "new_class",
+      "body": [
+        "package $1;",
+        "",
+        "public class $2 $0 {",
+        "",
+        "}"
+      ],
+      "description": "create new class [context: java-empty]"
+    },
+    "new_enum": {
+      "prefix": "new_enum",
+      "body": [
+        "package $1;",
+        "",
+        "public enum $2 $0 {",
+        "",
+        "}"
+      ],
+      "description": "create new enumeration [context: java-empty]"
+    },
+    "new_iface": {
+      "prefix": "new_iface",
+      "body": [
+        "package $1;",
+        "",
+        "public interface $2 $0 {",
+        "",
+        "}"
+      ],
+      "description": "create new interface [context: java-empty]"
+    },
+    "new_record": {
+      "prefix": "new_record",
+      "body": [
+        "package $1;",
+        "",
+        "public record $2($0) {",
+        "",
+        "}"
+      ],
+      "description": "create new record [context: java-empty]"
+    },
+    "nls": {
+      "prefix": "nls",
+      "body": [
+        "//$$NON-NLS-$1$$"
+      ],
+      "description": "non-externalized string marker [context: java]"
+    },
+    "null": {
+      "prefix": "null",
+      "body": [
+        "<code>null</code>"
+      ],
+      "description": "<code>null</code> [context: javadoc]"
+    },
+    "private_method": {
+      "prefix": "private_method",
+      "body": [
+        "private $1 $2(${}) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "private method [context: java-members]"
+    },
+    "private_static_method": {
+      "prefix": "private_static_method",
+      "body": [
+        "private static $1 $2(${}) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "private static method [context: java-members]"
+    },
+    "protected_method": {
+      "prefix": "protected_method",
+      "body": [
+        "protected $1 $2(${}) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "protected method [context: java-members]"
+    },
+    "public_method": {
+      "prefix": "public_method",
+      "body": [
+        "public $1 $2(${}) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "public method [context: java-members]"
+    },
+    "public_static_method": {
+      "prefix": "public_static_method",
+      "body": [
+        "public static $1 $2(${}) {",
+        "\t$0",
+        "}"
+      ],
+      "description": "public static method [context: java-members]"
+    },
+    "Q": {
+      "prefix": "Q",
+      "body": [
+        "@$1",
+        "public void $2() throws Exception {",
+        "\t$3$0 ",
+        "}"
+      ],
+      "description": "Insert Test method(Quick JUnit) [context: java-members]"
+    },
+    "runnable": {
+      "prefix": "runnable",
+      "body": [
+        "new Runnable() {",
+        "\tpublic void run() {",
+        "\t\t$1",
+        "\t}",
+        "}"
+      ],
+      "description": "runnable [context: java]"
+    },
+    "static_final": {
+      "prefix": "static_final",
+      "body": [
+        "$1static final $2 $3 = $4;"
+      ],
+      "description": "static final field [context: java-members]"
+    },
+    "switch": {
+      "prefix": "switch",
+      "body": [
+        "switch ($1) {",
+        "\tcase $2:",
+        "\t\t$0",
+        "\t\tbreak;",
+        "",
+        "\tdefault:",
+        "\t\tbreak;",
+        "}"
+      ],
+      "description": "switch case statement [context: java-statements]"
+    },
+    "switch_2": {
+      "prefix": "switch",
+      "body": [
+        "switch ($1) {",
+        "\tcase $2 ->",
+        "\t\t$0",
+        "\t\t",
+        "",
+        "\tdefault ->",
+        "\t\tthrow new IllegalArgumentException(\"Unexpected value: \" + $1);",
+        "}"
+      ],
+      "description": "switch labeled statement [context: java-statements]"
+    },
+    "switch_3": {
+      "prefix": "switch",
+      "body": [
+        "switch ($1) {",
+        "\tcase $2: {",
+        "\t\t$0",
+        "\t\tyield $3;",
+        "\t}",
+        "\tdefault:",
+        "\t\tthrow new IllegalArgumentException(\"Unexpected value: \" + $1);",
+        "}"
+      ],
+      "description": "switch case expression [context: java]"
+    },
+    "switch_4": {
+      "prefix": "switch",
+      "body": [
+        "switch ($1) {",
+        "\tcase $2 ->",
+        "\t\t$0",
+        "\t\t",
+        "",
+        "\tdefault ->",
+        "\t\tthrow new IllegalArgumentException(\"Unexpected value: \" + $1);",
+        "}"
+      ],
+      "description": "switch labeled expression [context: java]"
+    },
+    "synchronized": {
+      "prefix": "synchronized",
+      "body": [
+        "synchronized ($1) {",
+        "\t$2",
+        "}"
+      ],
+      "description": "synchronized block [context: java-statements]"
+    },
+    "syserr": {
+      "prefix": "syserr",
+      "body": [
+        "System.err.println($1${});$0"
+      ],
+      "description": "print to standard error [context: java-statements]"
+    },
+    "sysout": {
+      "prefix": "sysout",
+      "body": [
+        "System.out.println($1${});$0"
+      ],
+      "description": "print to standard out [context: java-statements]"
+    },
+    "systrace": {
+      "prefix": "systrace",
+      "body": [
+        "System.out.println(\"$1.$2()\");"
+      ],
+      "description": "print current method to standard out [context: java-statements]"
+    },
+    "test_factory": {
+      "prefix": "test_factory",
+      "body": [
+        "@$1",
+        "$2 $3() throws Exception {",
+        "\t// $4: generate dynamic test cases",
+        "\t$0return null;$5$6",
+        "}"
+      ],
+      "description": "test factory method (JUnit Jupiter) [context: java-members]"
+    },
+    "test_jupiter": {
+      "prefix": "test_jupiter",
+      "body": [
+        "@$1",
+        "void $2() throws Exception {",
+        "\t$3$0",
+        "}"
+      ],
+      "description": "test method (JUnit 5) [context: java-members]"
+    },
+    "test3": {
+      "prefix": "test3",
+      "body": [
+        "public void test$1() throws Exception {",
+        "\t$0",
+        "}"
+      ],
+      "description": "test method (JUnit 3) [context: java-members]"
+    },
+    "test4": {
+      "prefix": "test4",
+      "body": [
+        "@$1",
+        "public void $2() throws Exception {",
+        "\t$3$0",
+        "}"
+      ],
+      "description": "test method (JUnit 4) [context: java-members]"
+    },
+    "toarray": {
+      "prefix": "toarray",
+      "body": [
+        "($1[]) $2.toArray(new $3[$2.size()])"
+      ],
+      "description": "convert collection to array [context: java]"
+    },
+    "true": {
+      "prefix": "true",
+      "body": [
+        "<code>true</code>"
+      ],
+      "description": "<code>true</code> [context: javadoc]"
+    },
+    "try_catch": {
+      "prefix": "try_catch",
+      "body": [
+        "try {",
+        "\t$1$0",
+        "} catch ($2 $3) {",
+        "\t// $4: handle exception",
+        "}"
+      ],
+      "description": "try catch block [context: java-statements]"
+    },
+    "try_finally": {
+      "prefix": "try_finally",
+      "body": [
+        "try {",
+        "\t$1$0",
+        "} finally {",
+        "\t// $2: handle finally clause",
+        "}"
+      ],
+      "description": "try finally block [context: java-statements]"
+    },
+    "while": {
+      "prefix": "while",
+      "body": [
+        "while ($1.hasMoreElements()) {",
+        "\t$2 $3 = ($4) $5.nextElement();",
+        "\t$0",
+        "}"
+      ],
+      "description": "iterate with enumeration [context: java-statements]"
+    },
+    "while_2": {
+      "prefix": "while",
+      "body": [
+        "while ($1.hasNext()) {",
+        "\t$2 $3 = ($4) $5.next();",
+        "\t$0",
+        "}"
+      ],
+      "description": "iterate with iterator [context: java-statements]"
+    },
+    "while_3": {
+      "prefix": "while",
+      "body": [
+        "while ($1) {",
+        "\t$2$0",
+        "}"
+      ],
+      "description": "while loop with condition [context: java-statements]"
+    }
+  }
